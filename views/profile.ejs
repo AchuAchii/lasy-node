@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - TryHire.AI</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f9fafb;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+        .profile-page-wrapper {
+            min-height: 100vh;
+            padding-top: 73px;
+            display: flex;
+            justify-content: center;
+            padding: calc(73px + 2rem) 1rem 2rem 1rem;
+        }
+        .profile-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .profile-header {
+            margin-bottom: 2rem;
+        }
+        .profile-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+        .profile-item {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+        .profile-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .profile-value {
+            font-size: 0.9375rem;
+            color: #6b7280;
+            font-weight: 400;
+        }
+        .profile-value.empty {
+            color: #9ca3af;
+            font-style: italic;
+        }
+        @media (max-width: 480px) {
+            .profile-page-wrapper {
+                padding: calc(73px + 1rem) 1rem 1rem 1rem;
+            }
+            .profile-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-page-wrapper">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>Profile</h1>
+            </div>
+            
+            <div class="profile-item">
+                <div class="profile-label">Legal Name</div>
+                <div class="profile-value" id="profile-legal-name">Achira Kulratanamanee</div>
+            </div>
+            
+            <div class="profile-item">
+                <div class="profile-label">Date of Birth</div>
+                <div class="profile-value" id="profile-dob">October 25, 2001</div>
+            </div>
+            
+            <div class="profile-item">
+                <div class="profile-label">Primary Email</div>
+                <div class="profile-value" id="profile-primary-email">rienkamols@gmail.com</div>
+            </div>
+            
+            <div class="profile-item">
+                <div class="profile-label">Secondary Email</div>
+                <div class="profile-value empty" id="profile-secondary-email">Not provided</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load user data from localStorage
+        const currentUserEmail = localStorage.getItem('currentUserEmail');
+        const currentUserName = localStorage.getItem('currentUserName');
+        
+        // Update profile data
+        if (currentUserName) {
+            const nameElement = document.getElementById('profile-legal-name');
+            if (nameElement) {
+                nameElement.textContent = currentUserName;
+            }
+        }
+        
+        if (currentUserEmail) {
+            const emailElement = document.getElementById('profile-primary-email');
+            if (emailElement) {
+                emailElement.textContent = currentUserEmail;
+            }
+        }
+        
+        // You can fetch additional user data from API here if needed
+        // For now, using sample data from the image
+    </script>
+</body>
+</html>
+

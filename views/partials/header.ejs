@@ -1,0 +1,119 @@
+    <header>
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="logo" id="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; margin-right: 8px; vertical-align: middle;">
+                        <path d="M16 2L2 9L16 16L30 9L16 2Z" fill="#0065FF"/>
+                        <path d="M2 23L16 30L30 23L16 16L2 23Z" fill="#0052CC"/>
+                        <path d="M2 16L16 23L30 16" stroke="#0065FF" stroke-width="2" fill="none"/>
+                    </svg>
+                    <span style="vertical-align: middle;">TryHire.AI</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <nav class="header-nav">
+                    <div class="nav-item-wrapper has-dropdown">
+                        <a href="#" class="nav-item" id="nav-assessment">
+                            <span>Assessment</span>
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left: 4px;">
+                                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                        <div class="nav-dropdown">
+                            <div class="nav-dropdown-content">
+                                <div class="dropdown-section">
+                                    <a href="#" class="dropdown-link" data-stage="resume">
+                                        <div class="dropdown-number">1</div>
+                                        <div class="dropdown-text">
+                                            <div class="dropdown-title">Resume Review</div>
+                                            <div class="dropdown-desc">Submit your professional resume for evaluation</div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-link" data-stage="quiz">
+                                        <div class="dropdown-number">2</div>
+                                        <div class="dropdown-text">
+                                            <div class="dropdown-title">MCQ Test</div>
+                                            <div class="dropdown-desc">10 questions in 10 minutes technical assessment</div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-link" data-stage="essay">
+                                        <div class="dropdown-number">3</div>
+                                        <div class="dropdown-text">
+                                            <div class="dropdown-title">Essay Writing</div>
+                                            <div class="dropdown-desc">Demonstrate critical thinking and communication</div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-link" data-stage="psychology">
+                                        <div class="dropdown-number">4</div>
+                                        <div class="dropdown-text">
+                                            <div class="dropdown-title">Psychology Test</div>
+                                            <div class="dropdown-desc">Evaluate your professional disposition</div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-link" data-stage="chat">
+                                        <div class="dropdown-number">5</div>
+                                        <div class="dropdown-text">
+                                            <div class="dropdown-title">AI Interview</div>
+                                            <div class="dropdown-desc">Live interview with advanced AI system</div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-section">
+                                    <a href="#" class="dropdown-link" id="nav-progress-tracker">
+                                        <div class="dropdown-text">
+                                            <div class="dropdown-title">Progress Tracker</div>
+                                            <div class="dropdown-desc">View your assessment progress and scores</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-item-wrapper">
+                        <a href="#" class="nav-item" id="nav-about">About Us</a>
+                    </div>
+                    <div class="nav-item-wrapper">
+                        <a href="#" class="nav-item" id="nav-blog">Blog</a>
+                    </div>
+                    <div class="nav-item-wrapper">
+                        <a href="#" class="nav-item" id="nav-pricing">Pricing</a>
+                    </div>
+                    <div class="nav-item-wrapper">
+                        <a href="#" class="nav-item" id="nav-contact">Contact</a>
+                    </div>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="header-actions">
+                    <button id="login-btn" class="btn btn-signin">Sign in</button>
+                    <button id="get-started-btn" class="btn btn-get-started">Get Started</button>
+                    <div id="user-menu" class="user-menu hidden">
+                        <button id="user-avatar-btn" class="user-avatar-btn" aria-label="User menu">
+                            <span class="user-avatar-icon">U</span>
+                        </button>
+                        <div id="user-dropdown" class="user-dropdown hidden">
+                            <div class="dropdown-header">
+                                <div class="dropdown-avatar">U</div>
+                                <div class="dropdown-user-info">
+                                    <div class="dropdown-username" id="dropdown-username">User</div>
+                                    <div class="dropdown-useremail" id="dropdown-useremail">user@example.com</div>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" id="menu-profile">
+                                <span data-i18n="menu_profile">Profile</span>
+                            </a>
+                            <a href="#" class="dropdown-item" id="menu-dashboard">
+                                <span data-i18n="menu_dashboard">Dashboard</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item dropdown-item-danger" id="menu-logout">
+                                <span data-i18n="auth_logout">Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>

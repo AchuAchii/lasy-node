@@ -1,0 +1,194 @@
+{
+  "Software & Applications Developer": {
+    "threshold": 75,
+    "summary": "Core focus on modern application development, clean architecture, and delivery pipelines.",
+    "focus_areas": [
+      "Full-stack development",
+      "API integrations",
+      "Testing & quality",
+      "Deployment readiness"
+    ],
+    "must_have": [
+      "JavaScript",
+      "React",
+      "REST API design",
+      "Unit testing",
+      "Agile/Scrum"
+    ],
+    "keywords": [
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "Frontend architecture",
+      "State management",
+      "Responsive UI",
+      "Software lifecycle",
+      "API documentation",
+      "Code reviews",
+      "CI integration"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Jenkins",
+      "Docker",
+      "Postman",
+      "Webpack"
+    ],
+    "soft_skills": [
+      "Collaboration",
+      "Problem solving",
+      "Communication",
+      "Mentorship"
+    ]
+  },
+  "FinTech Engineer": {
+    "threshold": 78,
+    "summary": "Highlights financial domain expertise, secure integrations, and regulatory awareness.",
+    "focus_areas": [
+      "Financial systems",
+      "Risk & compliance",
+      "Secure integrations",
+      "Performance tuning"
+    ],
+    "must_have": [
+      "Python",
+      "Financial APIs",
+      "Risk analysis",
+      "Data pipelines",
+      "Regulatory compliance"
+    ],
+    "keywords": [
+      "Payments platform",
+      "Trading systems",
+      "Low-latency",
+      "KYC/AML",
+      "Quantitative models",
+      "Data encryption",
+      "Microservices",
+      "Event-driven architecture",
+      "Transaction monitoring",
+      "Financial reporting"
+    ],
+    "tools": [
+      "AWS",
+      "Terraform",
+      "Kafka",
+      "Snowflake",
+      "Airflow",
+      "Databricks"
+    ],
+    "soft_skills": [
+      "Stakeholder management",
+      "Regulatory awareness",
+      "Analytical thinking",
+      "Cross-functional collaboration"
+    ]
+  },
+  "DevOps Engineer": {
+    "threshold": 80,
+    "summary": "Emphasises automation, reliability, and secure delivery for cloud-native workloads.",
+    "focus_areas": [
+      "Automation",
+      "Observability",
+      "Reliability",
+      "Security"
+    ],
+    "must_have": [
+      "CI/CD",
+      "Infrastructure as code",
+      "Docker",
+      "Kubernetes",
+      "Monitoring"
+    ],
+    "keywords": [
+      "Site reliability",
+      "Incident management",
+      "Blue/green deployments",
+      "Immutable infrastructure",
+      "Service mesh",
+      "Scalability",
+      "Cloud cost optimisation",
+      "Automation pipelines",
+      "Secret management",
+      "Zero-downtime"
+    ],
+    "tools": [
+      "Terraform",
+      "Ansible",
+      "Helm",
+      "Prometheus",
+      "Grafana",
+      "GitLab CI",
+      "Azure DevOps"
+    ],
+    "soft_skills": [
+      "Root cause analysis",
+      "Collaboration",
+      "Continuous improvement",
+      "Documentation"
+    ]
+  },
+  "Data Analyst": {
+    "threshold": 74,
+    "summary": "Focus on actionable insights, statistical rigour, and storytelling with data.",
+    "focus_areas": [
+      "Data storytelling",
+      "Business insights",
+      "Data quality",
+      "Stakeholder impact"
+    ],
+    "must_have": [
+      "SQL",
+      "Data visualisation",
+      "Python",
+      "Business intelligence",
+      "A/B testing"
+    ],
+    "keywords": [
+      "Dashboard design",
+      "KPI tracking",
+      "Exploratory analysis",
+      "ETL workflows",
+      "Forecasting",
+      "Statistical modelling",
+      "Data governance",
+      "Storytelling",
+      "Stakeholder reporting",
+      "Data validation"
+    ],
+    "tools": [
+      "Tableau",
+      "Power BI",
+      "Looker",
+      "dbt",
+      "Snowflake",
+      "BigQuery"
+    ],
+    "soft_skills": [
+      "Critical thinking",
+      "Presentation",
+      "Curiosity",
+      "Business partnership"
+    ]
+  },
+  "Information Security Analysts": {
+    "threshold": 82,
+    "summary": "Prioritises threat detection, response readiness, and governance controls.",
+    "focus_areas": [
+      "SQL"
+    ],
+    "must_have": [
+      "SQL"
+    ],
+    "keywords": [
+      "SQL"
+    ],
+    "tools": [
+      "SQL"
+    ],
+    "soft_skills": [
+      "SQL"
+    ]
+  }
+}

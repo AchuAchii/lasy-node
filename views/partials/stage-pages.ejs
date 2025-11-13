@@ -1,0 +1,581 @@
+<main>
+        <!-- STAGE 1: RESUME -->
+        <section id="page-resume" class="hidden">
+            <div class="assessment-wrapper">
+                <!-- Modern Progress Bar -->
+                <div class="progress-tracker">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 20%"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step completed active">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Resume</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">MCQ Test</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Essay</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Psychology</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">AI Chat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assessment-container-modern">
+                    <div class="assessment-header-modern">
+                        <div class="stage-header-content">
+                            <div>
+                                <div class="stage-badge-modern">Stage 1 of 5</div>
+                                <h1>Resume Review</h1>
+                                <p>Upload your professional resume for comprehensive assessment</p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="assessment-card-modern">
+                        <div class="card-header-modern">
+                            <div>
+                                <h3 class="card-title-modern">Upload Your Resume</h3>
+                                <p class="card-subtitle-modern">We'll analyze your resume for ATS compatibility and professional standards</p>
+                            </div>
+                        </div>
+                        
+                        <div class="assessment-goal-modern">
+                            <div class="goal-badge">Goal</div>
+                            <p class="goal-text-modern">Achieve a minimum score of <strong>80%</strong> to proceed to the next stage</p>
+                        </div>
+                        
+                        <div class="assessment-form">
+                            <div class="form-field">
+                                <label for="profession-select" class="field-label">Select Target Profession</label>
+                                <select id="profession-select" class="form-select">
+                                    <option value="">-- Choose a Profession --</option>
+                                    <option value="Software & Applications Developer">Software & Applications Developer</option>
+                                    <option value="FinTech Engineer">FinTech Engineer</option>
+                                    <option value="DevOps Engineer">DevOps Engineer</option>
+                                    <option value="Data Analyst">Data Analyst</option>
+                                    <option value="Information Security Analysts">Information Security Analysts</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-field">
+                                <label for="resume-upload" class="field-label">Upload Resume</label>
+                                <div class="file-upload-area" id="file-upload-area">
+                                    <input type="file" id="resume-upload" accept=".pdf" class="file-input">
+                                    <div class="file-upload-content">
+                                        <span class="upload-text">Click to upload or drag and drop</span>
+                                        <span class="upload-hint">PDF only (Max 5MB)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="ats-section ats-compact" id="ats-screening-section">
+                                <div class="ats-action-row compact">
+                                    <button type="button" id="btn-run-ats" class="btn-assessment btn-secondary">Submit</button>
+                                    <div id="ats-summary-chip" class="ats-summary-chip hidden"></div>
+                                </div>
+                                <div id="ats-results" class="ats-results hidden" aria-live="polite">
+                                    <div class="ats-score-card">
+                                        <div class="ats-score-ring">
+                                            <div class="ats-score-value" id="ats-score-value">0%</div>
+                                        </div>
+                                        <div class="ats-score-label">Keyword Match</div>
+                                        <div class="ats-score-threshold" id="ats-score-threshold"></div>
+                                    </div>
+                                    <div class="ats-results-grid">
+                                        <div class="ats-column">
+                                            <h5>Matched Keywords</h5>
+                                            <ul id="ats-keywords-matched" class="ats-keyword-list matched"></ul>
+                                        </div>
+                                        <div class="ats-column">
+                                            <h5>Missing Keywords</h5>
+                                            <ul id="ats-keywords-missing" class="ats-keyword-list missing"></ul>
+                                        </div>
+                                    </div>
+                                    <div class="ats-detail-grid">
+                                        <div class="ats-detail" id="ats-core-summary"></div>
+                                        <div class="ats-detail" id="ats-text-source"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 2: QUIZ -->
+        <section id="page-quiz" class="hidden">
+            <div class="assessment-wrapper">
+                <!-- Modern Progress Bar -->
+                <div class="progress-tracker">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 40%"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step completed">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Resume</div>
+                        </div>
+                        <div class="progress-step completed active">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">MCQ Test</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Essay</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Psychology</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">AI Chat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assessment-container-modern">
+                    <div class="assessment-header-modern">
+                        <div class="stage-header-content">
+                            <div>
+                                <div class="stage-badge-modern">Stage 2 of 5</div>
+                                <h1>Multiple-Choice Assessment</h1>
+                                <p>Test your knowledge with 10 questions in 10 minutes</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-timer-card">
+                        <div class="timer-content">
+                            <div class="timer-label">Time Remaining</div>
+                            <div id="quiz-timer-display" class="timer-value">10:00</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-card-modern">
+                        <div class="card-header-modern">
+                            <div>
+                                <h3 class="card-title-modern">Multiple Choice Questions</h3>
+                                <p class="card-subtitle-modern">Read each question carefully and select the best answer</p>
+                            </div>
+                        </div>
+                        
+                        <div class="assessment-goal-modern">
+                            <div class="goal-badge">Goal</div>
+                            <p class="goal-text-modern">Answer correctly to achieve a minimum score of <strong>70%</strong> (7 out of 10 questions)</p>
+                        </div>
+                        
+                        <form id="quiz-form">
+                            <div id="quiz-questions-container" class="quiz-questions"></div>
+                            
+                            <div class="assessment-actions">
+                                <button type="submit" id="btn-quiz-submit" class="btn-assessment btn-primary">Submit Answers</button>
+                                <button type="button" id="btn-quiz-prev" class="btn-assessment btn-secondary">← Previous Stage</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS PAGE -->
+        <section id="page-results" class="hidden">
+            <div class="assessment-wrapper">
+                <div class="assessment-container-modern">
+                    <div class="assessment-header-modern">
+                        <div class="stage-header-content">
+                            <div>
+                                <div class="stage-badge-modern">Assessment Results</div>
+                                <h1>MCQ Test Results</h1>
+                                <p>Review your performance and detailed feedback</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-grid">
+                        <div class="result-card score-card">
+                            <div class="result-card-header">
+                                <span class="result-title">Your Score</span>
+                            </div>
+                            <div id="score-display" class="result-score">0/10</div>
+                            <div class="result-label">Questions Answered</div>
+                        </div>
+                        
+                        <div class="result-card status-card">
+                            <div class="result-card-header">
+                                <span class="result-title">Status</span>
+                            </div>
+                            <div id="status-display" class="result-status">-</div>
+                            <div class="result-label">Assessment Result</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assessment-card-modern">
+                        <div class="card-header-modern">
+                            <div>
+                                <h3 class="card-title-modern">Detailed Results</h3>
+                                <p class="card-subtitle-modern">View your answers and feedback</p>
+                            </div>
+                        </div>
+                        
+                        <div id="results-details-container" class="results-details"></div>
+                        
+                        <div id="results-actions" class="assessment-actions">
+                            <button id="btn-next-essay" class="btn-assessment btn-primary hidden">Next Stage (Essay) →</button>
+                            <button id="btn-redo-quiz" class="btn-assessment btn-secondary hidden">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 3: ESSAY -->
+        <section id="page-essay" class="hidden">
+            <div class="assessment-wrapper">
+                <!-- Modern Progress Bar -->
+                <div class="progress-tracker">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 60%"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step completed">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Resume</div>
+                        </div>
+                        <div class="progress-step completed">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">MCQ Test</div>
+                        </div>
+                        <div class="progress-step completed active">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Essay</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Psychology</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">AI Chat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assessment-container-modern">
+                    <div class="assessment-header-modern">
+                        <div class="stage-header-content">
+                            <div>
+                                <div class="stage-badge-modern">Stage 3 of 5</div>
+                                <h1>Essay Writing</h1>
+                                <p>Demonstrate your critical thinking and professional writing skills</p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="assessment-card-modern">
+                        <div class="card-header-modern">
+                            <div>
+                                <h3 class="card-title-modern">Write Your Essay</h3>
+                                <p class="card-subtitle-modern">Express your thoughts clearly and professionally</p>
+                            </div>
+                        </div>
+                        
+                        <div class="assessment-goal-modern">
+                            <div class="goal-badge">Goal</div>
+                            <p class="goal-text-modern">Write a well-structured essay demonstrating critical thinking and professional communication skills (minimum 500 characters)</p>
+                        </div>
+                    
+                        <form id="essay-form">
+                            <div class="form-field">
+                                <label class="field-label">Essay Prompt</label>
+                                <div class="essay-prompt">
+                                    <p>"Discuss the ethical implications of using AI in professional hiring processes. Consider both benefits and potential concerns."</p>
+                                </div>
+                            </div>
+                            
+                            <div class="form-field">
+                                <label for="essay-q1" class="field-label">Your Response</label>
+                                <textarea id="essay-q1" class="form-textarea" placeholder="Type your response here..." rows="12"></textarea>
+                                <div class="char-counter">
+                                    <span id="essay-char-count">0</span> characters
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-actions">
+                                <button id="btn-essay-pass" type="button" class="btn-assessment btn-success" disabled style="opacity: 0.5; cursor: not-allowed;">Submit Essay</button>
+                                <button id="btn-essay-fail" type="button" class="btn-assessment btn-secondary hidden">Simulate Fail</button>
+                                <button type="button" id="btn-essay-prev" class="btn-assessment btn-secondary">← Previous Stage</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 4: PSYCHOLOGY -->
+        <section id="page-psychology" class="hidden">
+            <div class="assessment-wrapper">
+                <!-- Modern Progress Bar -->
+                <div class="progress-tracker">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 80%"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step completed">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Resume</div>
+                        </div>
+                        <div class="progress-step completed">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">MCQ Test</div>
+                        </div>
+                        <div class="progress-step completed">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Essay</div>
+                        </div>
+                        <div class="progress-step completed active">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Psychology</div>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">AI Chat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assessment-container-modern">
+                    <div class="assessment-header-modern">
+                        <div class="stage-header-content">
+                            <div>
+                                <div class="stage-badge-modern">Stage 4 of 5</div>
+                                <h1>Psychology Assessment</h1>
+                                <p>Evaluate your professional disposition and work style</p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="assessment-card-modern">
+                        <div class="card-header-modern">
+                            <div>
+                                <h3 class="card-title-modern">Professional Psychology Assessment</h3>
+                                <p class="card-subtitle-modern">Answer honestly to help us understand your work style and professional approach</p>
+                            </div>
+                        </div>
+                        
+                        <div class="assessment-goal-modern">
+                            <div class="goal-badge">Goal</div>
+                            <p class="goal-text-modern">Complete the psychological assessment to evaluate your professional disposition and behavioral patterns</p>
+                        </div>
+                    
+                        <form id="psychology-form">
+                            <div class="psychology-question">
+                                <div class="question-header">
+                                    <span class="question-number">1</span>
+                                    <label class="question-label">How do you handle stress in high-pressure situations?</label>
+                                </div>
+                                <div class="question-options">
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q1" value="a">
+                                        <span class="option-text">I take deep breaths and prioritize tasks systematically</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q1" value="b">
+                                        <span class="option-text">I work faster and multitask to get everything done</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q1" value="c">
+                                        <span class="option-text">I ask for help from colleagues immediately</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q1" value="d">
+                                        <span class="option-text">I step away briefly to clear my mind before continuing</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="psychology-question">
+                                <div class="question-header">
+                                    <span class="question-number">2</span>
+                                    <label class="question-label">What motivates you most in a professional setting?</label>
+                                </div>
+                                <div class="question-options">
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q2" value="a">
+                                        <span class="option-text">Recognition and career advancement opportunities</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q2" value="b">
+                                        <span class="option-text">Solving complex problems and intellectual challenges</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q2" value="c">
+                                        <span class="option-text">Collaborating with a supportive team environment</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q2" value="d">
+                                        <span class="option-text">Making a meaningful impact and contributing to goals</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="psychology-question">
+                                <div class="question-header">
+                                    <span class="question-number">3</span>
+                                    <label class="question-label">How do you prefer to receive feedback?</label>
+                                </div>
+                                <div class="question-options">
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q3" value="a">
+                                        <span class="option-text">Direct and immediate, face-to-face discussions</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q3" value="b">
+                                        <span class="option-text">Written feedback that I can review privately</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q3" value="c">
+                                        <span class="option-text">Regular scheduled performance reviews</span>
+                                    </label>
+                                    <label class="option-item">
+                                        <input type="radio" name="psych-q3" value="d">
+                                        <span class="option-text">Informal check-ins and casual conversations</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-actions">
+                                <button type="button" id="btn-psychology-pass" class="btn-assessment btn-primary">Submit Assessment</button>
+                                <button type="button" id="btn-psychology-fail" class="btn-assessment btn-secondary hidden">Simulate Fail</button>
+                                <button type="button" id="btn-psychology-prev" class="btn-assessment btn-secondary">← Previous Stage</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 5: AI CHAT -->
+        <section id="page-chat" class="hidden">
+            <div class="assessment-wrapper">
+                <!-- Modern Progress Bar -->
+                <div class="progress-tracker">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 100%"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-step completed">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Resume</div>
+                        </div>
+                        <div class="progress-step completed">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">MCQ Test</div>
+                        </div>
+                        <div class="progress-step completed">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Essay</div>
+                        </div>
+                        <div class="progress-step completed">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Psychology</div>
+                        </div>
+                        <div class="progress-step completed active">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">AI Chat</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assessment-container-modern">
+                    <div class="assessment-header-modern">
+                        <div class="stage-header-content">
+                            <div>
+                                <div class="stage-badge-modern">Stage 5 of 5</div>
+                                <h1>AI Interview</h1>
+                                <p>Have a conversation with our AI interviewer</p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="assessment-card-modern">
+                        <div class="card-header-modern">
+                            <div>
+                                <h3 class="card-title-modern">AI-Powered Interview</h3>
+                                <p class="card-subtitle-modern">Engage in a natural conversation with our AI interviewer</p>
+                            </div>
+                        </div>
+                        
+                        <div class="assessment-goal-modern">
+                            <div class="goal-badge">Tip</div>
+                            <p class="goal-text-modern">Be authentic and thoughtful in your responses. This is your final opportunity to showcase your communication skills and professional mindset.</p>
+                        </div>
+                    
+                        <div class="chat-container">
+                            <div class="chat-window" id="chat-window">
+                                <div class="chat-bubble bot-bubble">
+                                    <div class="chat-avatar">AI</div>
+                                    <div class="chat-content">
+                                        <p>Hello! I'm your AI interviewer. I'll ask you a few questions about your professional experience and goals. Let's get started!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input-area">
+                                <input type="text" id="chat-input" placeholder="Type your message here..." class="chat-input">
+                                <button id="btn-send-message" class="btn-send" disabled>Send</button>
+                            </div>
+                            
+                            <div class="chat-note">
+                                <p><strong>Tip:</strong> Send at least one message to complete this stage. Press Enter to send your message.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="assessment-actions">
+                            <button type="button" id="btn-chat-pass" class="btn-assessment btn-primary">Complete Interview</button>
+                            <button type="button" id="btn-chat-prev" class="btn-assessment btn-secondary">← Previous Stage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUCCESS PAGE -->
+        <section id="page-success" class="hidden">
+            <div class="assessment-wrapper">
+                <div class="assessment-container-modern">
+                    <div class="success-container">
+                        <h1>Congratulations!</h1>
+                        <p>You have successfully completed all assessment stages.</p>
+                        <button id="btn-view-dashboard" class="btn-assessment btn-primary">View Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAILURE PAGE -->
+        <section id="page-failure" class="hidden">
+            <div class="assessment-wrapper">
+                <div class="assessment-container-modern">
+                    <div class="fail-container">
+                        <h1>Assessment Incomplete</h1>
+                        <p>You did not meet the required criteria for this stage.</p>
+                        <button id="btn-retry" class="btn-assessment btn-primary">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>

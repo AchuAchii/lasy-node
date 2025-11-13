@@ -1,0 +1,148 @@
+{
+  "Software & Applications Developer": [
+    {
+      "question": "How do you approach debugging a complex bug that's affecting production?",
+      "options": [
+        "I systematically trace through logs and use debugging tools to isolate the issue",
+        "I immediately start changing code to try different solutions",
+        "I ask the team for help right away",
+        "I document the issue and escalate to senior developers"
+      ]
+    },
+    {
+      "question": "What motivates you most in software development?",
+      "options": [
+        "Learning new technologies and frameworks",
+        "Solving complex technical challenges",
+        "Delivering features that users love",
+        "Building scalable and efficient systems"
+      ]
+    },
+    {
+      "question": "How do you handle conflicting requirements from different stakeholders?",
+      "options": [
+        "I analyze the requirements and propose a balanced solution",
+        "I prioritize based on who has more authority",
+        "I ask stakeholders to resolve conflicts before I start",
+        "I implement what seems most technically sound"
+      ]
+    }
+  ],
+  "FinTech Engineer": [
+    {
+      "question": "How do you handle the pressure of working with financial systems where errors can have serious consequences?",
+      "options": [
+        "I follow strict testing and validation processes to ensure accuracy",
+        "I work faster to meet deadlines",
+        "I rely on automated systems to catch errors",
+        "I double-check everything manually before deployment"
+      ]
+    },
+    {
+      "question": "What's most important when building financial software?",
+      "options": [
+        "Security and compliance with regulations",
+        "User experience and modern design",
+        "Fast development and quick releases",
+        "Innovative features and cutting-edge technology"
+      ]
+    },
+    {
+      "question": "How do you approach implementing new features in a regulated financial environment?",
+      "options": [
+        "I ensure compliance requirements are met first, then implement features",
+        "I implement features quickly and add compliance later",
+        "I avoid new features to minimize risk",
+        "I focus on user experience and worry about compliance separately"
+      ]
+    }
+  ],
+  "DevOps Engineer": [
+    {
+      "question": "How do you handle a production incident that's affecting multiple services?",
+      "options": [
+        "I systematically investigate logs and metrics to identify root cause",
+        "I immediately restart services to restore functionality",
+        "I escalate to the development team right away",
+        "I document the incident and wait for instructions"
+      ]
+    },
+    {
+      "question": "What's most important in a DevOps role?",
+      "options": [
+        "Automation and reducing manual work",
+        "Fast deployment and frequent releases",
+        "System stability and reliability",
+        "Learning new tools and technologies"
+      ]
+    },
+    {
+      "question": "How do you balance speed of deployment with system stability?",
+      "options": [
+        "I implement comprehensive testing and monitoring to enable safe rapid deployments",
+        "I prioritize speed and fix issues as they arise",
+        "I prioritize stability and deploy less frequently",
+        "I let the development team decide deployment frequency"
+      ]
+    }
+  ],
+  "Data Analyst": [
+    {
+      "question": "How do you handle conflicting data from different sources?",
+      "options": [
+        "I investigate data quality, identify discrepancies, and reconcile differences",
+        "I use the most recent data source",
+        "I average the conflicting values",
+        "I ask stakeholders which source to trust"
+      ]
+    },
+    {
+      "question": "What's most important in data analysis?",
+      "options": [
+        "Data accuracy and quality",
+        "Speed of analysis and quick insights",
+        "Beautiful visualizations and presentations",
+        "Using the latest analytical tools"
+      ]
+    },
+    {
+      "question": "How do you communicate findings when data contradicts stakeholder expectations?",
+      "options": [
+        "I present the data objectively with clear methodology and offer to investigate further",
+        "I adjust the analysis to match expectations",
+        "I present only data that supports stakeholder views",
+        "I avoid presenting contradictory findings"
+      ]
+    }
+  ],
+  "Information Security Analysts": [
+    {
+      "question": "How do you handle discovering a security vulnerability in a critical system?",
+      "options": [
+        "I immediately document the vulnerability, assess risk, and follow incident response procedures",
+        "I fix it immediately without documentation",
+        "I report it and wait for approval before taking action",
+        "I keep it confidential to avoid causing alarm"
+      ]
+    },
+    {
+      "question": "What's most important in information security?",
+      "options": [
+        "Preventing security breaches and protecting assets",
+        "Implementing the latest security technologies",
+        "Minimizing security controls to improve user experience",
+        "Compliance with security standards and regulations"
+      ]
+    },
+    {
+      "question": "How do you balance security requirements with business needs?",
+      "options": [
+        "I work with stakeholders to find secure solutions that enable business objectives",
+        "I prioritize security over all business needs",
+        "I prioritize business needs and add security later",
+        "I let business stakeholders make security decisions"
+      ]
+    }
+  ]
+}
+

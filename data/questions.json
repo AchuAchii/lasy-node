@@ -1,0 +1,472 @@
+{
+  "Software & Applications Developer": [
+    {
+      "question": "What is the primary purpose of version control systems like Git?",
+      "options": [
+        "To store large files efficiently",
+        "To track changes in code and collaborate with others",
+        "To automatically fix bugs in code",
+        "To compile code faster"
+      ],
+      "correct": 1,
+      "explanation": "Version control systems like Git are designed to track changes in code over time, allowing multiple developers to collaborate effectively. While Git can handle large files, that's not its primary purpose. It doesn't automatically fix bugs or compile code - those are separate processes."
+    },
+    {
+      "question": "Which of the following is NOT a programming paradigm?",
+      "options": [
+        "Object-Oriented Programming",
+        "Functional Programming",
+        "Procedural Programming",
+        "Database Programming"
+      ],
+      "correct": 3,
+      "explanation": "Database Programming is not a programming paradigm - it's a domain or application area. Programming paradigms are fundamental styles of programming: Object-Oriented (organizing code around objects), Functional (using functions and avoiding state changes), and Procedural (step-by-step procedures). Database programming can use any of these paradigms."
+    },
+    {
+      "question": "What does API stand for?",
+      "options": [
+        "Application Programming Interface",
+        "Advanced Programming Integration",
+        "Automated Program Interface",
+        "Application Process Integration"
+      ],
+      "correct": 0,
+      "explanation": "API stands for Application Programming Interface. It's a set of protocols, routines, and tools for building software applications. An API defines how different software components should interact, allowing applications to communicate with each other."
+    },
+    {
+      "question": "Which data structure follows LIFO (Last In, First Out) principle?",
+      "options": ["Queue", "Stack", "Array", "Linked List"],
+      "correct": 1,
+      "explanation": "A Stack follows the LIFO (Last In, First Out) principle - the last element added is the first one removed. A Queue follows FIFO (First In, First Out). Arrays and Linked Lists are data structures that can be used to implement stacks or queues, but they don't inherently follow LIFO."
+    },
+    {
+      "question": "What is the time complexity of binary search?",
+      "options": ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+      "correct": 1,
+      "explanation": "Binary search has O(log n) time complexity because it eliminates half of the remaining elements in each step. O(n) is linear search. O(n²) is quadratic (like nested loops). O(1) is constant time (like array access by index)."
+    },
+    {
+      "question": "Which HTTP method is used to retrieve data from a server?",
+      "options": ["POST", "PUT", "GET", "DELETE"],
+      "correct": 2,
+      "explanation": "GET is used to retrieve data from a server. POST is for creating/submitting data. PUT is for updating existing resources. DELETE is for removing resources. GET requests should be idempotent and safe (not modifying server state)."
+    },
+    {
+      "question": "What is the main advantage of using CSS frameworks like Bootstrap?",
+      "options": [
+        "They make websites load faster",
+        "They provide pre-built components and responsive design",
+        "They automatically optimize images",
+        "They reduce server costs"
+      ],
+      "correct": 1,
+      "explanation": "CSS frameworks like Bootstrap provide pre-built, tested components (buttons, forms, grids) and responsive design utilities, significantly speeding up development. They don't necessarily make sites load faster (they can add weight), optimize images, or reduce server costs."
+    },
+    {
+      "question": "Which of the following is NOT a JavaScript data type?",
+      "options": ["String", "Boolean", "Float", "Undefined"],
+      "correct": 2,
+      "explanation": "Float is not a JavaScript data type. JavaScript has Number (which includes integers and floating-point numbers), String, Boolean, Undefined, Null, Symbol, and BigInt. JavaScript doesn't distinguish between integers and floats - they're both Number type."
+    },
+    {
+      "question": "What does SQL stand for?",
+      "options": [
+        "Structured Query Language",
+        "Simple Query Language",
+        "Standard Query Language",
+        "System Query Language"
+      ],
+      "correct": 0,
+      "explanation": "SQL stands for Structured Query Language. It's a standardized language for managing relational databases and performing operations like querying, inserting, updating, and deleting data. While there are standards (like SQL-92), the name itself is 'Structured Query Language'."
+    },
+    {
+      "question": "Which design pattern ensures only one instance of a class exists?",
+      "options": [
+        "Factory Pattern",
+        "Observer Pattern",
+        "Singleton Pattern",
+        "Builder Pattern"
+      ],
+      "correct": 2,
+      "explanation": "The Singleton Pattern ensures only one instance of a class exists throughout the application. Factory Pattern creates objects without specifying the exact class. Observer Pattern defines one-to-many dependencies. Builder Pattern constructs complex objects step by step."
+    }
+  ],
+  "FinTech Engineer": [
+    {
+      "question": "What is the primary concern when handling financial transactions in software?",
+      "options": [
+        "User interface design",
+        "Data security and accuracy",
+        "Code readability",
+        "Performance optimization"
+      ],
+      "correct": 1,
+      "explanation": "In financial software, data security and accuracy are paramount. A single error or security breach can result in significant financial loss, fraud, or regulatory violations. While UI design, code readability, and performance are important, they're secondary to ensuring transactions are secure and accurate."
+    },
+    {
+      "question": "Which protocol is commonly used for secure financial data transmission?",
+      "options": ["HTTP", "HTTPS", "FTP", "SMTP"],
+      "correct": 1,
+      "explanation": "HTTPS (HTTP Secure) uses TLS/SSL encryption to secure data transmission, making it essential for financial transactions. HTTP is unencrypted and insecure. FTP is for file transfer (not typically used for transactions). SMTP is for email."
+    },
+    {
+      "question": "What is the main purpose of blockchain technology in FinTech?",
+      "options": [
+        "To speed up transactions",
+        "To provide decentralized and secure transaction records",
+        "To reduce server costs",
+        "To improve user interface"
+      ],
+      "correct": 1,
+      "explanation": "Blockchain provides decentralized, immutable, and secure transaction records through distributed ledger technology. While it can offer benefits, it's not primarily about speed (blockchain can be slower than traditional systems) or cost reduction. The key value is decentralization and security."
+    },
+    {
+      "question": "Which of the following is a key principle in financial software development?",
+      "options": [
+        "Code simplicity",
+        "Regulatory compliance",
+        "Fast deployment",
+        "Minimal features"
+      ],
+      "correct": 1,
+      "explanation": "Regulatory compliance is critical in financial software. Financial institutions must comply with regulations like PCI DSS, GDPR, SOX, and others. Non-compliance can result in severe penalties, legal issues, and loss of licenses. While code simplicity and deployment speed matter, compliance is non-negotiable."
+    },
+    {
+      "question": "What does PCI DSS stand for?",
+      "options": [
+        "Payment Card Industry Data Security Standard",
+        "Personal Computer Interface Data Security Standard",
+        "Payment Card Interface Data Storage Standard",
+        "Personal Computer Industry Data Security Standard"
+      ],
+      "correct": 0,
+      "explanation": "PCI DSS stands for Payment Card Industry Data Security Standard. It's a set of security standards designed to ensure that all companies that accept, process, store, or transmit credit card information maintain a secure environment."
+    },
+    {
+      "question": "Which database transaction property ensures data consistency?",
+      "options": ["ACID", "BASE", "CAP", "SOLID"],
+      "correct": 0,
+      "explanation": "ACID (Atomicity, Consistency, Isolation, Durability) ensures database transactions are processed reliably. Atomicity means all-or-nothing. Consistency ensures valid state transitions. Isolation prevents concurrent transaction interference. Durability guarantees committed transactions persist. BASE and CAP are alternative models. SOLID is an OOP design principle."
+    },
+    {
+      "question": "What is the primary risk in financial software if transactions are not properly validated?",
+      "options": [
+        "Slow performance",
+        "Financial loss and fraud",
+        "Poor user experience",
+        "Code complexity"
+      ],
+      "correct": 1,
+      "explanation": "Without proper validation, financial software is vulnerable to financial loss and fraud. Invalid transactions, duplicate payments, or manipulated amounts can result in significant monetary losses. While performance and UX matter, preventing financial fraud is the critical concern."
+    },
+    {
+      "question": "Which encryption method is commonly used for protecting financial data at rest?",
+      "options": ["AES-256", "MD5", "Base64", "ROT13"],
+      "correct": 0,
+      "explanation": "AES-256 (Advanced Encryption Standard with 256-bit keys) is a strong encryption method used for protecting sensitive financial data at rest. MD5 is a hash function (not encryption) and is insecure. Base64 is encoding (not encryption). ROT13 is a simple cipher, not suitable for financial data."
+    },
+    {
+      "question": "What is the purpose of audit logs in financial systems?",
+      "options": [
+        "To improve performance",
+        "To track and verify all financial transactions",
+        "To reduce storage costs",
+        "To simplify code"
+      ],
+      "correct": 1,
+      "explanation": "Audit logs track and verify all financial transactions, providing a complete record for compliance, fraud detection, and dispute resolution. They're required by regulations and help identify unauthorized activities. They don't improve performance or reduce costs - they're a compliance and security requirement."
+    },
+    {
+      "question": "Which testing approach is critical for financial software?",
+      "options": [
+        "Unit testing only",
+        "Comprehensive testing including security and accuracy",
+        "Manual testing only",
+        "No testing needed"
+      ],
+      "correct": 1,
+      "explanation": "Financial software requires comprehensive testing including unit tests, integration tests, security tests, accuracy tests, and compliance validation. Unit testing alone is insufficient. Manual testing can't cover all scenarios at scale. Testing is absolutely critical - financial errors can have severe consequences."
+    }
+  ],
+  "DevOps Engineer": [
+    {
+      "question": "What is the primary goal of DevOps?",
+      "options": [
+        "To write better code",
+        "To bridge development and operations for faster delivery",
+        "To reduce costs",
+        "To improve documentation"
+      ],
+      "correct": 1,
+      "explanation": "DevOps bridges the gap between development and operations teams to enable faster, more reliable software delivery. While it can improve code quality, reduce costs, and documentation, the primary goal is to break down silos and accelerate the development-to-deployment cycle."
+    },
+    {
+      "question": "Which tool is commonly used for containerization?",
+      "options": ["Docker", "Git", "Jenkins", "Kubernetes"],
+      "correct": 0,
+      "explanation": "Docker is a containerization platform that packages applications and their dependencies into containers. Git is version control. Jenkins is CI/CD automation. Kubernetes is container orchestration (manages containers, but Docker creates them)."
+    },
+    {
+      "question": "What does CI/CD stand for?",
+      "options": [
+        "Continuous Integration/Continuous Deployment",
+        "Code Integration/Code Deployment",
+        "Computer Interface/Computer Design",
+        "Continuous Integration/Code Development"
+      ],
+      "correct": 0,
+      "explanation": "CI/CD stands for Continuous Integration/Continuous Deployment (or Continuous Delivery). CI automatically builds and tests code changes. CD automatically deploys code to production (or prepares it for deployment). This enables rapid, reliable software releases."
+    },
+    {
+      "question": "Which orchestration tool is used for managing containers?",
+      "options": ["Docker", "Kubernetes", "Git", "Jenkins"],
+      "correct": 1,
+      "explanation": "Kubernetes is a container orchestration platform that manages containerized applications across clusters. Docker creates containers. Git manages code. Jenkins automates CI/CD. Kubernetes handles scaling, load balancing, and container lifecycle management."
+    },
+    {
+      "question": "What is Infrastructure as Code (IaC)?",
+      "options": [
+        "Writing code for applications",
+        "Managing infrastructure using code and automation",
+        "Documenting infrastructure",
+        "Testing infrastructure manually"
+      ],
+      "correct": 1,
+      "explanation": "Infrastructure as Code (IaC) manages and provisions infrastructure through machine-readable definition files (code), rather than manual processes. This enables version control, consistency, and automation. Tools like Terraform, Ansible, and CloudFormation implement IaC."
+    },
+    {
+      "question": "Which tool is commonly used for configuration management?",
+      "options": ["Ansible", "Docker", "Git", "Jenkins"],
+      "correct": 0,
+      "explanation": "Ansible is a configuration management and automation tool that manages system configurations. Docker is for containerization. Git is version control. Jenkins is CI/CD. Ansible uses YAML playbooks to define and enforce desired system states."
+    },
+    {
+      "question": "What is the purpose of monitoring in DevOps?",
+      "options": [
+        "To track code changes",
+        "To observe system performance and detect issues",
+        "To manage deployments",
+        "To write documentation"
+      ],
+      "correct": 1,
+      "explanation": "Monitoring observes system performance, availability, and health to detect issues early. It tracks metrics, logs, and traces to ensure systems run smoothly. While it can track deployments, its primary purpose is performance observation and issue detection, not code tracking or documentation."
+    },
+    {
+      "question": "Which practice helps ensure code quality in DevOps?",
+      "options": [
+        "Manual testing only",
+        "Automated testing and code reviews",
+        "No testing",
+        "Documentation only"
+      ],
+      "correct": 1,
+      "explanation": "Automated testing (unit, integration, e2e) and code reviews ensure code quality at scale in DevOps. Manual testing is slow and doesn't scale. No testing leads to poor quality. Documentation is important but doesn't directly ensure code quality - tests and reviews do."
+    },
+    {
+      "question": "What does 'blue-green deployment' mean?",
+      "options": [
+        "Using two different color schemes",
+        "Running two identical production environments and switching between them",
+        "Deploying only on weekends",
+        "Using two different programming languages"
+      ],
+      "correct": 1,
+      "explanation": "Blue-green deployment maintains two identical production environments. The 'blue' environment runs the current version while 'green' runs the new version. After testing green, traffic switches from blue to green. This enables zero-downtime deployments and quick rollbacks."
+    },
+    {
+      "question": "Which cloud service model provides the most control?",
+      "options": ["SaaS", "PaaS", "IaaS", "FaaS"],
+      "correct": 2,
+      "explanation": "IaaS (Infrastructure as a Service) provides the most control - you manage OS, runtime, and applications. PaaS manages runtime and infrastructure. SaaS provides complete applications. FaaS (Function as a Service) is serverless. IaaS gives you the most control but also the most responsibility."
+    }
+  ],
+  "Data Analyst": [
+    {
+      "question": "What is the primary purpose of data analysis?",
+      "options": [
+        "To store data efficiently",
+        "To extract insights and make data-driven decisions",
+        "To create visualizations",
+        "To clean data"
+      ],
+      "correct": 1,
+      "explanation": "The primary purpose of data analysis is to extract meaningful insights from data to support decision-making. While data storage, visualization, and cleaning are important steps in the analysis process, they're means to the end goal of gaining insights and making informed decisions."
+    },
+    {
+      "question": "Which SQL clause is used to filter data?",
+      "options": ["SELECT", "WHERE", "FROM", "JOIN"],
+      "correct": 1,
+      "explanation": "The WHERE clause filters rows based on specified conditions. SELECT chooses columns. FROM specifies the table. JOIN combines data from multiple tables. WHERE is the primary filtering mechanism in SQL queries."
+    },
+    {
+      "question": "What is the difference between mean and median?",
+      "options": [
+        "Mean is the middle value, median is the average",
+        "Mean is the average, median is the middle value",
+        "They are the same",
+        "Mean is for numbers, median is for text"
+      ],
+      "correct": 1,
+      "explanation": "Mean is the average (sum of values divided by count). Median is the middle value when data is sorted. Mean is sensitive to outliers, while median is more robust. Both are measures of central tendency for numerical data."
+    },
+    {
+      "question": "Which visualization is best for showing trends over time?",
+      "options": ["Pie chart", "Line chart", "Bar chart", "Scatter plot"],
+      "correct": 1,
+      "explanation": "Line charts are ideal for showing trends over time because they connect data points chronologically, making patterns and changes visible. Pie charts show proportions. Bar charts compare categories. Scatter plots show relationships between variables."
+    },
+    {
+      "question": "What does ETL stand for?",
+      "options": [
+        "Extract, Transform, Load",
+        "Extract, Transfer, Load",
+        "Export, Transform, Load",
+        "Extract, Transform, Link"
+      ],
+      "correct": 0,
+      "explanation": "ETL stands for Extract, Transform, Load - a data integration process. Extract: get data from sources. Transform: clean, validate, and restructure data. Load: load transformed data into target system (data warehouse, database). This is fundamental to data warehousing."
+    },
+    {
+      "question": "Which statistical measure indicates data spread?",
+      "options": ["Mean", "Median", "Standard deviation", "Mode"],
+      "correct": 2,
+      "explanation": "Standard deviation measures how spread out data is from the mean. Mean and median are measures of central tendency. Mode is the most frequent value. Standard deviation (and variance) quantify variability - higher values mean more spread."
+    },
+    {
+      "question": "What is the purpose of data cleaning?",
+      "options": [
+        "To make data look better",
+        "To remove errors and inconsistencies for accurate analysis",
+        "To reduce file size",
+        "To encrypt data"
+      ],
+      "correct": 1,
+      "explanation": "Data cleaning removes errors, inconsistencies, duplicates, and missing values to ensure data quality for accurate analysis. Garbage in, garbage out - clean data is essential for reliable insights. It's not about appearance, file size, or encryption."
+    },
+    {
+      "question": "Which tool is commonly used for data visualization?",
+      "options": ["Excel", "Tableau", "Word", "PowerPoint"],
+      "correct": 1,
+      "explanation": "Tableau is a powerful data visualization tool designed specifically for creating interactive dashboards and visualizations. While Excel can create charts, Tableau is purpose-built for data visualization. Word and PowerPoint are document/presentation tools, not data visualization tools."
+    },
+    {
+      "question": "What is a correlation coefficient used for?",
+      "options": [
+        "To measure data size",
+        "To measure the strength of relationship between variables",
+        "To calculate averages",
+        "To sort data"
+      ],
+      "correct": 1,
+      "explanation": "A correlation coefficient (ranging from -1 to +1) measures the strength and direction of a linear relationship between two variables. +1 is perfect positive correlation, -1 is perfect negative, 0 is no correlation. It doesn't measure size, averages, or sorting."
+    },
+    {
+      "question": "Which SQL function is used to count rows?",
+      "options": ["SUM()", "COUNT()", "AVG()", "MAX()"],
+      "correct": 1,
+      "explanation": "COUNT() counts the number of rows. SUM() adds values. AVG() calculates average. MAX() finds maximum value. COUNT(*) counts all rows, COUNT(column) counts non-null values in a column."
+    }
+  ],
+  "Information Security Analysts": [
+    {
+      "question": "What is the primary goal of information security?",
+      "options": [
+        "To improve system performance",
+        "To protect information from unauthorized access and threats",
+        "To reduce costs",
+        "To simplify systems"
+      ],
+      "correct": 1,
+      "explanation": "The primary goal of information security is to protect information assets from unauthorized access, use, disclosure, disruption, modification, or destruction. This includes confidentiality, integrity, and availability (CIA triad). Performance, costs, and simplicity are secondary concerns."
+    },
+    {
+      "question": "What does CIA stand for in information security?",
+      "options": [
+        "Central Intelligence Agency",
+        "Confidentiality, Integrity, Availability",
+        "Computer Information Access",
+        "Critical Information Analysis"
+      ],
+      "correct": 1,
+      "explanation": "In information security, CIA stands for Confidentiality (data privacy), Integrity (data accuracy and trustworthiness), and Availability (data accessible when needed). This is the fundamental security triad, not to be confused with the government agency."
+    },
+    {
+      "question": "Which attack involves tricking users into revealing sensitive information?",
+      "options": ["Phishing", "DDoS", "SQL Injection", "XSS"],
+      "correct": 0,
+      "explanation": "Phishing uses social engineering to trick users into revealing sensitive information (passwords, credit cards) through fake emails or websites. DDoS floods systems with traffic. SQL Injection exploits database vulnerabilities. XSS injects malicious scripts into web pages."
+    },
+    {
+      "question": "What is the purpose of encryption?",
+      "options": [
+        "To speed up data transmission",
+        "To convert data into unreadable format to protect it",
+        "To compress data",
+        "To organize data"
+      ],
+      "correct": 1,
+      "explanation": "Encryption converts readable data (plaintext) into unreadable format (ciphertext) to protect confidentiality. Only authorized parties with the decryption key can read it. Encryption doesn't speed up transmission (can slow it), compress, or organize data - it secures it."
+    },
+    {
+      "question": "Which authentication method is most secure?",
+      "options": [
+        "Password only",
+        "Multi-factor authentication (MFA)",
+        "Username only",
+        "No authentication"
+      ],
+      "correct": 1,
+      "explanation": "Multi-factor authentication (MFA) requires multiple verification methods (something you know, have, or are), making it significantly more secure than single-factor methods. Password-only is vulnerable to theft. Username-only provides no security. No authentication is completely insecure."
+    },
+    {
+      "question": "What does VPN stand for?",
+      "options": [
+        "Virtual Private Network",
+        "Very Private Network",
+        "Virtual Public Network",
+        "Verified Private Network"
+      ],
+      "correct": 0,
+      "explanation": "VPN stands for Virtual Private Network - a secure tunnel that encrypts internet traffic and routes it through a remote server, protecting privacy and allowing secure remote access to private networks. It creates a 'virtual' private network over public infrastructure."
+    },
+    {
+      "question": "Which security practice helps prevent unauthorized access?",
+      "options": [
+        "Using weak passwords",
+        "Regular security updates and patches",
+        "Sharing credentials",
+        "Disabling firewalls"
+      ],
+      "correct": 1,
+      "explanation": "Regular security updates and patches fix vulnerabilities that attackers exploit. Weak passwords, sharing credentials, and disabling firewalls all increase security risks. Keeping systems updated is a fundamental security practice."
+    },
+    {
+      "question": "What is a firewall used for?",
+      "options": [
+        "To improve internet speed",
+        "To monitor and control network traffic",
+        "To store data",
+        "To backup files"
+      ],
+      "correct": 1,
+      "explanation": "A firewall monitors and controls incoming/outgoing network traffic based on security rules, acting as a barrier between trusted and untrusted networks. It doesn't improve speed, store data, or backup files - it filters and blocks potentially harmful traffic."
+    },
+    {
+      "question": "Which type of malware encrypts files and demands payment?",
+      "options": ["Virus", "Ransomware", "Trojan", "Spyware"],
+      "correct": 1,
+      "explanation": "Ransomware encrypts files and demands payment (ransom) to decrypt them. Viruses replicate and spread. Trojans disguise themselves as legitimate software. Spyware secretly collects information. Ransomware is a major threat that can paralyze organizations."
+    },
+    {
+      "question": "What is the purpose of penetration testing?",
+      "options": [
+        "To improve system performance",
+        "To identify security vulnerabilities by simulating attacks",
+        "To install software",
+        "To backup data"
+      ],
+      "correct": 1,
+      "explanation": "Penetration testing (pen testing) simulates real-world attacks to identify security vulnerabilities before malicious actors exploit them. It's authorized security testing to find weaknesses. It doesn't improve performance, install software, or backup data - it tests security."
+    }
+  ]
+}

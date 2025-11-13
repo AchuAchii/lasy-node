@@ -1,0 +1,1710 @@
+// Global state
+let currentStage = 1;
+let isLoggedIn = false;
+let quizTimer = null;
+let timeRemaining = 600; // 10 minutes in seconds
+let quizAnswers = {};
+let currentQuestion = 0;
+let quizQuestions = [];
+
+// DOM Elements - will be initialized on DOMContentLoaded
+let elements = {};
+
+// ===== i18n =====
+const i18nStore = { dicts: {}, loaded: { en: false, th: false } };
+
+const i18nFallback = {
+    en: {
+        auth_login_signup: "Sign up / Log in",
+        auth_logout: "Logout",
+        menu_profile: "Profile",
+        menu_settings: "Settings",
+        menu_dashboard: "Dashboard",
+        hero_title: "Welcome to TryHire.AI",
+        hero_subtitle: "Your ultimate job readiness assessment platform. Experience a comprehensive 5-stage evaluation process designed to test your professional skills and prepare you for real-world challenges.",
+        hero_begin: "🚀 Begin Assessment",
+        features_title: "Assessment Stages",
+        features_subtitle: "Comprehensive evaluation covering all aspects of professional readiness",
+        cta_title: "Ready to Prove Your Skills?",
+        cta_subtitle: "Start your assessment today and discover where you stand in the professional world",
+        cta_button: "🎯 Start Now",
+        login_title: "Welcome to TryHire.AI",
+        login_subtitle: "Sign in to start your professional assessment journey",
+        tab_sign_in: "Sign In",
+        tab_sign_up: "Sign Up",
+        label_email: "Email Address:",
+        label_password: "Password:",
+        label_first_name: "First Name:",
+        label_last_name: "Last Name:",
+        label_confirm_password: "Confirm Password:",
+        btn_cancel: "Cancel",
+        btn_sign_in: "Sign In",
+        btn_create_account: "Create Account",
+        ph_email: "Enter your email address",
+        ph_password: "Enter your password",
+        ph_first_name: "Enter your first name",
+        ph_last_name: "Enter your last name",
+        ph_password_create: "Create a strong password",
+        ph_password_confirm: "Confirm your password",
+        contact_title: "Contact Us",
+        contact_subtitle: "Questions or feedback? Send us a message and we’ll get back to you.",
+        contact_name_label: "Name",
+        contact_email_label: "Email",
+        contact_message_label: "Message",
+        contact_send: "Send Message",
+        contact_success: "✅ Message sent! We’ll reply soon.",
+        contact_name_ph: "Your name",
+        contact_email_ph: "you@example.com",
+        contact_message_ph: "How can we help?",
+        back: "Back",
+        next: "Next",
+        start_now: "Start Now"
+    },
+    th: {
+        auth_login_signup: "สมัครสมาชิก / เข้าสู่ระบบ",
+        auth_logout: "ออกจากระบบ",
+        menu_profile: "โปรไฟล์",
+        menu_settings: "การตั้งค่า",
+        menu_dashboard: "แดชบอร์ด",
+        hero_title: "ยินดีต้อนรับสู่ TryHire.AI",
+        hero_subtitle: "แพลตฟอร์มประเมินความพร้อมในการทำงานอย่างครบวงจร ผ่าน 5 ด่าน เพื่อทดสอบทักษะและเตรียมคุณสู่โลกการทำงานจริง",
+        hero_begin: "🚀 เริ่มการประเมิน",
+        features_title: "ด่านการประเมิน",
+        features_subtitle: "การประเมินที่ครอบคลุมทุกมิติของความพร้อมในการทำงาน",
+        cta_title: "พร้อมพิสูจน์ความสามารถของคุณหรือยัง?",
+        cta_subtitle: "เริ่มการประเมินวันนี้และค้นหาศักยภาพของคุณ",
+        cta_button: "🎯 เริ่มเลย",
+        login_title: "ยินดีต้อนรับสู่ TryHire.AI",
+        login_subtitle: "เข้าสู่ระบบเพื่อเริ่มต้นการเดินทางสู่การประเมินอาชีพ",
+        tab_sign_in: "เข้าสู่ระบบ",
+        tab_sign_up: "สมัครสมาชิก",
+        label_email: "อีเมล:",
+        label_password: "รหัสผ่าน:",
+        label_first_name: "ชื่อ:",
+        label_last_name: "นามสกุล:",
+        label_confirm_password: "ยืนยันรหัสผ่าน:",
+        btn_cancel: "ยกเลิก",
+        btn_sign_in: "เข้าสู่ระบบ",
+        btn_create_account: "สร้างบัญชี",
+        ph_email: "กรอกอีเมลของคุณ",
+        ph_password: "กรอกรหัสผ่านของคุณ",
+        ph_first_name: "กรอกชื่อของคุณ",
+        ph_last_name: "กรอกนามสกุลของคุณ",
+        ph_password_create: "สร้างรหัสผ่านที่รัดกุม",
+        ph_password_confirm: "ยืนยันรหัสผ่านของคุณ",
+        contact_title: "ติดต่อเรา",
+        contact_subtitle: "มีคำถามหรือข้อเสนอแนะ ส่งข้อความถึงเราได้เลย แล้วเราจะติดต่อกลับ",
+        contact_name_label: "ชื่อ",
+        contact_email_label: "อีเมล",
+        contact_message_label: "ข้อความ",
+        contact_send: "ส่งข้อความ",
+        contact_success: "✅ ส่งข้อความเรียบร้อย! เราจะติดต่อกลับโดยเร็ว",
+        contact_name_ph: "ชื่อของคุณ",
+        contact_email_ph: "you@example.com",
+        contact_message_ph: "เราช่วยอะไรได้บ้าง?",
+        back: "ย้อนกลับ",
+        next: "ถัดไป",
+        start_now: "เริ่มเลย"
+    }
+};
+
+async function loadI18n(lang) {
+    // Try external file first
+    try {
+        const res = await fetch(`/data/i18n-${lang}.json`, { cache: 'no-store' });
+        if (res.ok) {
+            const dict = await res.json();
+            i18nStore.dicts[lang] = dict;
+            i18nStore.loaded[lang] = true;
+            return dict;
+        }
+    } catch (_) {}
+    // Fallback to inline
+    i18nStore.dicts[lang] = i18nFallback[lang];
+    i18nStore.loaded[lang] = true;
+    return i18nStore.dicts[lang];
+}
+
+async function setLanguage(lang) {
+    const dict = i18nStore.loaded[lang] ? i18nStore.dicts[lang] : await loadI18n(lang);
+    document.documentElement.setAttribute('lang', lang === 'th' ? 'th' : 'en');
+    // text
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict && dict[key] !== undefined) el.textContent = dict[key];
+    });
+    // placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict && dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    // toggle visual state
+    localStorage.setItem('lang', lang);
+}
+
+function toggleLanguage() {
+    const current = localStorage.getItem('lang') || 'en';
+    const next = current === 'en' ? 'th' : 'en';
+    setLanguage(next);
+}
+
+// Load questions from API
+async function loadQuestions() {
+    try {
+        const response = await fetch('/api/quiz/questions');
+        if (response.ok) {
+            quizQuestions = await response.json();
+            console.log(`✅ Loaded ${quizQuestions.length} questions from API`);
+        } else {
+            console.warn('⚠️ Failed to load questions from API');
+            quizQuestions = [];
+        }
+    } catch (error) {
+        console.error('Error loading questions:', error);
+        quizQuestions = [];
+    }
+}
+
+// Initialize DOM elements
+function initializeElements() {
+    elements = {
+        home: document.getElementById('page-home'),
+        resume: document.getElementById('page-resume'),
+        quiz: document.getElementById('page-quiz'),
+        results: document.getElementById('page-results'),
+        essay: document.getElementById('page-essay'),
+        psychology: document.getElementById('page-psychology'),
+        chat: document.getElementById('page-chat'),
+        success: document.getElementById('page-success'),
+        failure: document.getElementById('page-failure'),
+        stageNavigator: document.getElementById('stage-navigator'),
+        stageSteps: document.querySelectorAll('.stage-step'),
+        beginChallenge: document.getElementById('btn-begin-challenge'),
+        beginChallengeBottom: document.getElementById('btn-begin-challenge-bottom'),
+        loginBtn: document.getElementById('login-btn'),
+        logoutBtn: document.getElementById('logout-btn'),
+        userMenu: document.getElementById('user-menu'),
+        userAvatarBtn: document.getElementById('user-avatar-btn'),
+        userDropdown: document.getElementById('user-dropdown'),
+        menuProfile: document.getElementById('menu-profile'),
+        menuSettings: document.getElementById('menu-settings'),
+        menuDashboard: document.getElementById('menu-dashboard'),
+        menuLogout: document.getElementById('menu-logout'),
+        dropdownUsername: document.getElementById('dropdown-username'),
+        dropdownUseremail: document.getElementById('dropdown-useremail'),
+        resumePass: document.getElementById('btn-resume-pass'),
+        resumeFail: document.getElementById('btn-resume-fail'),
+        quizForm: document.getElementById('quiz-form'),
+        quizPrev: document.getElementById('btn-quiz-prev'),
+        quizTimerDisplay: document.getElementById('quiz-timer-display'),
+        nextEssay: document.getElementById('btn-next-essay'),
+        redoQuiz: document.getElementById('btn-redo-quiz'),
+        essayPass: document.getElementById('btn-essay-pass'),
+        essayFail: document.getElementById('btn-essay-fail'),
+        essayPrev: document.getElementById('btn-essay-prev'),
+        psychologyPass: document.getElementById('btn-psychology-pass'),
+        psychologyFail: document.getElementById('btn-psychology-fail'),
+        psychologyPrev: document.getElementById('btn-psychology-prev'),
+        sendMessage: document.getElementById('btn-send-message'),
+        chatPass: document.getElementById('btn-chat-pass'),
+        chatFail: document.getElementById('btn-chat-fail'),
+        chatPrev: document.getElementById('btn-chat-prev'),
+        restart: document.getElementById('btn-restart'),
+        home: document.getElementById('btn-home'),
+        retry: document.getElementById('btn-retry'),
+        homeFail: document.getElementById('btn-home-fail'),
+        viewDashboard: document.getElementById('btn-view-dashboard'),
+        loginModal: document.getElementById('login-modal'),
+        loginForm: document.getElementById('login-form'),
+        registerForm: document.getElementById('register-form'),
+        modalCloseBtn: document.getElementById('modal-close-btn'),
+        profileModal: document.getElementById('profile-modal'),
+        settingsModal: document.getElementById('settings-modal'),
+        cancelLoginBtn: document.getElementById('cancel-login'),
+        cancelRegisterBtn: document.getElementById('cancel-register'),
+        loginTab: document.getElementById('login-tab'),
+        registerTab: document.getElementById('register-tab'),
+        loginSection: document.getElementById('login-section'),
+        registerSection: document.getElementById('register-section'),
+        chatWindow: document.getElementById('chat-window'),
+        chatInput: document.getElementById('chat-input'),
+        btnSendMessage: document.getElementById('btn-send-message')
+    };
+}
+
+// Show specific page
+function showPage(pageId) {
+    const pages = ['home', 'resume', 'quiz', 'results', 'essay', 'psychology', 'chat', 'success', 'failure', 'account', 'register'];
+    pages.forEach(page => {
+        const element = document.getElementById(`page-${page}`);
+        if (element) element.classList.add('hidden');
+    });
+    
+    const targetPage = document.getElementById(`page-${pageId}`);
+    if (targetPage) targetPage.classList.remove('hidden');
+    
+    document.body.className = pageId === 'home' ? 'on-home' : '';
+    updateStageNavigator();
+    updateNavActive(pageId);
+}
+
+// Update navigation active state
+function updateNavActive(pageId) {
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+        item.classList.remove('active');
+    });
+    // Navigation active state is handled per page if needed
+}
+
+// Update stage navigator (disabled - navigator removed)
+function updateStageNavigator() {
+    // Stage navigator has been removed
+    return;
+}
+
+// Start challenge
+function startChallenge() {
+    if (!isLoggedIn) {
+        showLoginModal();
+        return;
+    }
+    currentStage = 1;
+    goToStage(1);
+}
+
+// Go to specific stage
+function goToStage(stage) {
+    currentStage = stage;
+    switch(stage) {
+        case 1: showPage('resume'); break;
+        case 2: showPage('quiz'); startQuiz(); break;
+        case 3: showPage('essay'); break;
+        case 4: showPage('psychology'); break;
+        case 5: showPage('chat'); break;
+    }
+    updateStageNavigator();
+    // Scroll to top when going to stage
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Handle stage result
+function handleStageResult(passed, stage) {
+    if (passed) {
+        if (stage === 'chat') {
+            showPage('success');
+        } else {
+            currentStage++;
+            goToStage(currentStage);
+        }
+    } else {
+        showPage('failure');
+    }
+}
+
+// Quiz functions
+async function startQuiz() {
+    timeRemaining = 600;
+    quizAnswers = {};
+    currentQuestion = 0;
+    await loadQuestions();
+    displayQuizQuestions();
+    startQuizTimer();
+}
+
+function displayQuizQuestions() {
+    const container = document.getElementById('quiz-questions-container');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    if (!quizQuestions.length) {
+        container.innerHTML = '<div class="question-card"><p><strong>Questions not available.</strong> Please contact the administrator.</p></div>';
+        return;
+    }
+    
+    quizQuestions.forEach((q, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'quiz-question-item';
+        questionDiv.innerHTML = `
+            <div class="question-text">${index + 1}. ${q.question}</div>
+            <div class="quiz-options">
+                ${q.options.map((option, optIndex) => `
+                    <label class="quiz-option">
+                        <input type="radio" name="q${index}" value="${optIndex}">
+                        <span>${option}</span>
+                    </label>
+                `).join('')}
+            </div>
+        `;
+        container.appendChild(questionDiv);
+    });
+}
+
+function startQuizTimer() {
+    if (quizTimer) clearInterval(quizTimer);
+    quizTimer = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+            clearInterval(quizTimer);
+            handleQuizSubmit();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    if (!elements.quizTimerDisplay) return;
+    const minutes = Math.floor(timeRemaining / 60);
+    const seconds = timeRemaining % 60;
+    elements.quizTimerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    if (timeRemaining <= 60) {
+        elements.quizTimerDisplay.classList.add('time-up');
+    }
+}
+
+async function handleQuizSubmit(e) {
+    if (e) e.preventDefault();
+    
+    // Check if all questions are answered
+    const unanswered = [];
+    quizQuestions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (!selected) {
+            unanswered.push(index + 1);
+        }
+    });
+    
+    if (unanswered.length > 0) {
+        const confirmSubmit = confirm(`You haven't answered ${unanswered.length} question(s): ${unanswered.join(', ')}\n\nDo you want to submit anyway?`);
+        if (!confirmSubmit) {
+            return;
+        }
+    }
+    
+    clearInterval(quizTimer);
+    
+    // Collect answers
+    quizAnswers = {};
+    quizQuestions.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        quizAnswers[index] = selected ? parseInt(selected.value) : -1;
+    });
+    
+    // Disable submit button and show loading
+    const submitBtn = document.getElementById('btn-quiz-submit');
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Grading...';
+    }
+    
+    // Submit to API
+    try {
+        const response = await fetch('/api/quiz/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ answers: quizAnswers })
+        });
+        
+        if (response.ok) {
+            const result = await response.json();
+            showQuizResults(result.score, result.passed, result.results);
+        } else {
+            // Fallback to client-side calculation
+            const score = calculateQuizScore();
+            const passed = score >= 7;
+            showQuizResults(score, passed);
+        }
+    } catch (error) {
+        console.error('Error submitting quiz:', error);
+        const score = calculateQuizScore();
+        const passed = score >= 7;
+        showQuizResults(score, passed);
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Answers';
+        }
+    }
+}
+
+function calculateQuizScore() {
+    let correct = 0;
+    if (!quizQuestions.length) return 0;
+    quizQuestions.forEach((q, index) => {
+        if (quizAnswers[index] === q.correct) {
+            correct++;
+        }
+    });
+    return correct;
+}
+
+function showQuizResults(score, passed, results = null) {
+    showPage('results');
+    
+    const scoreDisplay = document.getElementById('score-display');
+    if (scoreDisplay) {
+        scoreDisplay.textContent = `${score}/10`;
+        scoreDisplay.style.color = passed ? 'var(--success)' : 'var(--danger)';
+    }
+    
+    const statusDisplay = document.getElementById('status-display');
+    if (statusDisplay) {
+        statusDisplay.textContent = passed ? '✅ Passed' : '❌ Failed';
+        statusDisplay.style.color = passed ? 'var(--success)' : 'var(--danger)';
+    }
+    
+    if (elements.nextEssay) elements.nextEssay.classList.toggle('hidden', !passed);
+    if (elements.redoQuiz) elements.redoQuiz.classList.toggle('hidden', passed);
+    
+    if (results) {
+        showDetailedResults(results);
+    } else {
+        showDetailedResults();
+    }
+}
+
+function showDetailedResults(apiResults = null) {
+    const container = document.getElementById('results-details-container');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    const createResultItem = (result, index) => {
+        const resultDiv = document.createElement('div');
+        resultDiv.className = `result-detail-item ${result.isCorrect ? 'correct' : 'incorrect'}`;
+        resultDiv.innerHTML = `
+            <div class="result-detail-header">
+                <span class="result-detail-number">${result.questionIndex + 1}</span>
+                <div class="result-detail-status ${result.isCorrect ? 'correct-badge' : 'incorrect-badge'}">
+                    ${result.isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                </div>
+            </div>
+            <div class="result-detail-question">${result.question}</div>
+            <div class="result-detail-answers">
+                <div class="answer-item ${!result.isCorrect ? 'wrong' : ''}">
+                    <span class="answer-label">Your Answer:</span>
+                    <span class="answer-value">${result.userAnswer}</span>
+                </div>
+                ${!result.isCorrect ? `
+                <div class="answer-item correct">
+                    <span class="answer-label">Correct Answer:</span>
+                    <span class="answer-value">${result.correctAnswer}</span>
+                </div>
+                ` : ''}
+            </div>
+        `;
+        return resultDiv;
+    };
+    
+    if (apiResults) {
+        apiResults.forEach(result => {
+            container.appendChild(createResultItem(result, result.questionIndex));
+        });
+    } else if (quizQuestions.length) {
+        quizQuestions.forEach((q, index) => {
+            const userAnswer = quizAnswers[index];
+            const isCorrect = userAnswer === q.correct;
+            const result = {
+                questionIndex: index,
+                question: q.question,
+                userAnswer: userAnswer >= 0 ? q.options[userAnswer] : 'No answer',
+                correctAnswer: q.options[q.correct],
+                isCorrect: isCorrect
+            };
+            container.appendChild(createResultItem(result, index));
+        });
+    }
+}
+
+// Authentication functions
+async function handleAccountLogin(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('account-login-email')?.value.trim();
+    const password = document.getElementById('account-login-password')?.value.trim();
+    
+    clearAccountErrors();
+    
+    if (!email || !password) {
+        showAccountError('account-login-email-error', 'Please fill in all fields');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+            isLoggedIn = true;
+            if (elements.loginBtn) elements.loginBtn.classList.add('hidden');
+            if (elements.userMenu) elements.userMenu.classList.remove('hidden');
+            if (elements.logoutBtn) elements.logoutBtn.classList.add('hidden');
+            
+            // Update dropdown user info
+            if (elements.dropdownUsername && data.user) {
+                elements.dropdownUsername.textContent = `${data.user.firstName} ${data.user.lastName}`;
+            }
+            if (elements.dropdownUseremail && data.user) {
+                elements.dropdownUseremail.textContent = data.user.email;
+            }
+            
+            // Show success message
+            const successMsg = document.getElementById('account-login-success');
+            if (successMsg) {
+                successMsg.textContent = '✅ Login successful! Redirecting...';
+                successMsg.classList.remove('hidden');
+            }
+            
+            localStorage.setItem('currentUserEmail', email);
+            if (data.user) {
+                localStorage.setItem('currentUserName', `${data.user.firstName} ${data.user.lastName}`);
+            }
+            setTimeout(() => {
+                // Redirect to home page after login
+                window.location.href = '/';
+            }, 1500);
+        } else {
+            showAccountError('account-login-email-error', data.error || 'Invalid credentials');
+        }
+    } catch (error) {
+        showAccountError('account-login-email-error', 'Login failed. Please try again.');
+    }
+}
+
+// Function to update UI after login
+function updateUIForLoggedInUser(user) {
+    console.log('Updating UI for logged in user:', user);
+    
+    // Set logged in state
+    isLoggedIn = true;
+    
+    // Store user data
+    const email = user.email || '';
+    const firstName = user.firstName || email.split('@')[0];
+    const lastName = user.lastName || '';
+    const fullName = `${firstName} ${lastName}`.trim() || 'User';
+    
+    localStorage.setItem('currentUserEmail', email);
+    localStorage.setItem('currentUserName', fullName);
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    
+    // Update UI elements
+    if (elements.loginBtn) {
+        elements.loginBtn.classList.add('hidden');
+    }
+    
+    if (elements.userMenu) {
+        elements.userMenu.classList.remove('hidden');
+    }
+    
+    if (elements.logoutBtn) {
+        elements.logoutBtn.classList.add('hidden');
+    }
+    
+    // Update dropdown user info
+    if (elements.dropdownUseremail) {
+        elements.dropdownUseremail.textContent = email;
+    }
+    
+    if (elements.dropdownUsername) {
+        elements.dropdownUsername.textContent = fullName;
+    }
+    
+    console.log('UI updated successfully');
+}
+
+// Keep old handleLogin for modal compatibility
+async function handleLogin(e) {
+    if (e && e.preventDefault) {
+        e.preventDefault();
+    }
+    
+    console.log('handleLogin called');
+    
+    const emailInput = document.getElementById('login-email') || document.getElementById('account-login-email');
+    const passwordInput = document.getElementById('login-password') || document.getElementById('account-login-password');
+    
+    const email = emailInput ? emailInput.value.trim() : '';
+    const password = passwordInput ? passwordInput.value.trim() : '';
+    
+    console.log('Email:', email, 'Password length:', password?.length);
+    
+    if (!email || !password) {
+        alert('Please enter both email and password');
+        return false;
+    }
+    
+    try {
+        // Try API first
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+            const currentUser = {
+                email: data.user.email,
+                firstName: data.user.firstName,
+                lastName: data.user.lastName
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('currentUserEmail', email);
+            localStorage.setItem('currentUserName', `${data.user.firstName} ${data.user.lastName}`);
+            
+            // Update UI
+            updateUIForLoggedInUser(currentUser);
+            
+            // Hide modal
+            const modal = document.getElementById('login-modal');
+            if (modal) {
+                modal.classList.remove('visible');
+            }
+            document.body.style.overflow = '';
+            
+            return false;
+        } else {
+            // Fallback to localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                const currentUser = {
+                    email: user.email,
+                    firstName: user.firstName,
+                    lastName: user.lastName
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.setItem('currentUserEmail', email);
+                localStorage.setItem('currentUserName', `${user.firstName} ${user.lastName}`);
+                
+                // Update UI
+                updateUIForLoggedInUser(currentUser);
+                
+                // Hide modal
+                const modal = document.getElementById('login-modal');
+                if (modal) {
+                    modal.classList.remove('visible');
+                }
+                document.body.style.overflow = '';
+                
+                return false;
+            } else {
+                alert(data.error || 'Invalid email or password');
+                return false;
+            }
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        // Fallback to localStorage
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+            const currentUser = {
+                email: user.email,
+                firstName: user.firstName,
+                lastName: user.lastName
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('currentUserEmail', email);
+            localStorage.setItem('currentUserName', `${user.firstName} ${user.lastName}`);
+            
+            // Update UI
+            updateUIForLoggedInUser(currentUser);
+            
+            // Hide modal
+            const modal = document.getElementById('login-modal');
+            if (modal) {
+                modal.classList.remove('visible');
+            }
+            document.body.style.overflow = '';
+            
+            return false;
+        } else {
+            alert('Login failed. Please check your credentials.');
+            return false;
+        }
+    }
+}
+
+// Make functions available globally
+window.handleLogin = handleLogin;
+window.updateUIForLoggedInUser = updateUIForLoggedInUser;
+
+async function handleAccountRegister(e) {
+    e.preventDefault();
+    
+    const firstName = document.getElementById('account-first-name')?.value.trim();
+    const lastName = document.getElementById('account-last-name')?.value.trim();
+    const email = document.getElementById('account-register-email')?.value.trim();
+    const password = document.getElementById('account-register-password')?.value.trim();
+    const confirmPassword = document.getElementById('account-confirm-password')?.value.trim();
+    
+    clearAccountErrors();
+    
+    if (!firstName || !lastName || !email || !password || !confirmPassword) {
+        showAccountError('account-first-name-error', 'Please fill in all fields');
+        return;
+    }
+    
+    if (password.length < 6) {
+        showAccountError('account-register-password-error', 'Password must be at least 6 characters');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        showAccountError('account-confirm-password-error', 'Passwords do not match');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ firstName, lastName, email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+            const successMsg = document.getElementById('account-register-success');
+            if (successMsg) {
+                successMsg.textContent = '✅ Account created successfully! Please sign in.';
+                successMsg.classList.remove('hidden');
+            }
+            // Switch to login page
+            setTimeout(() => {
+                showPage('account');
+                if (document.getElementById('account-login-email')) {
+                    document.getElementById('account-login-email').value = email;
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 1000);
+        } else {
+            showAccountError('account-register-email-error', data.error || 'Registration failed');
+        }
+    } catch (error) {
+        showAccountError('account-register-email-error', 'Registration failed. Please try again.');
+    }
+}
+
+async function handleRegister(e) {
+    e.preventDefault();
+    
+    // Use account register handler if account page is visible
+    if (document.getElementById('page-account') && !document.getElementById('page-account').classList.contains('hidden')) {
+        await handleAccountRegister(e);
+        return;
+    }
+    
+    // Fallback to modal register
+    const firstName = document.getElementById('first-name')?.value.trim();
+    const lastName = document.getElementById('last-name')?.value.trim();
+    const email = document.getElementById('register-email')?.value.trim();
+    const password = document.getElementById('register-password')?.value.trim();
+    const confirmPassword = document.getElementById('confirm-password')?.value.trim();
+    
+    clearRegisterErrors();
+    
+    if (!firstName || !lastName || !email || !password || !confirmPassword) {
+        showRegisterError('register-email', 'Please fill in all fields');
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        showRegisterError('confirm-password', 'Passwords do not match');
+        return;
+    }
+    
+    if (password.length < 6) {
+        showRegisterError('register-password', 'Password must be at least 6 characters');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ firstName, lastName, email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+            showRegisterSuccess();
+            setTimeout(() => {
+                if (elements.registerForm) elements.registerForm.reset();
+                switchTab('login');
+            }, 1500);
+        } else {
+            showRegisterError('register-email', data.error || 'Registration failed');
+        }
+    } catch (error) {
+        showRegisterError('register-email', 'Registration failed. Please try again.');
+    }
+}
+
+function toggleUserDropdown() {
+    if (elements.userDropdown) {
+        elements.userDropdown.classList.toggle('hidden');
+    }
+}
+
+function closeUserDropdown() {
+    if (elements.userDropdown) {
+        elements.userDropdown.classList.add('hidden');
+    }
+}
+
+function logout() {
+    isLoggedIn = false;
+    if (elements.loginBtn) elements.loginBtn.classList.remove('hidden');
+    if (elements.userMenu) elements.userMenu.classList.add('hidden');
+    if (elements.logoutBtn) elements.logoutBtn.classList.add('hidden');
+    closeUserDropdown();
+    localStorage.removeItem('currentUserEmail');
+    showPage('home');
+}
+
+// Modal functions
+function showAccountPage() {
+    if (isLoggedIn) {
+        // If logged in, show user menu dropdown instead
+        if (elements.userMenu) {
+            toggleUserDropdown();
+        }
+        return;
+    }
+    // Show login modal - simple and direct
+    showLoginModal();
+}
+
+
+function showLoginModal() {
+    if (elements.loginModal) {
+        elements.loginModal.classList.add('visible');
+        switchTab('login');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function hideLoginModal() {
+    if (elements.loginModal) {
+        elements.loginModal.classList.remove('visible');
+        // Restore body scroll
+        document.body.style.overflow = '';
+    }
+}
+
+function showProfileModal() {
+    const profileModal = document.getElementById('profile-modal');
+    if (profileModal) {
+        // Load user data
+        const userName = localStorage.getItem('currentUserName') || 'User';
+        const userEmail = localStorage.getItem('currentUserEmail') || 'user@example.com';
+        
+        const legalNameEl = document.getElementById('profile-legal-name');
+        const primaryEmailEl = document.getElementById('profile-primary-email');
+        
+        if (legalNameEl) legalNameEl.textContent = userName;
+        if (primaryEmailEl) primaryEmailEl.textContent = userEmail;
+        
+        profileModal.classList.add('visible');
+    }
+}
+
+function hideProfileModal() {
+    const profileModal = document.getElementById('profile-modal');
+    if (profileModal) {
+        profileModal.classList.remove('visible');
+    }
+}
+
+function showSettingsModal() {
+    const settingsModal = document.getElementById('settings-modal');
+    if (settingsModal) {
+        // Load saved settings
+        const emailNotifications = localStorage.getItem('setting-email-notifications') !== 'false';
+        const assessmentReminders = localStorage.getItem('setting-assessment-reminders') !== 'false';
+        const theme = localStorage.getItem('setting-theme') || 'light';
+        
+        const emailCheckbox = document.getElementById('setting-email-notifications');
+        const remindersCheckbox = document.getElementById('setting-assessment-reminders');
+        const themeSelect = document.getElementById('setting-theme');
+        
+        if (emailCheckbox) emailCheckbox.checked = emailNotifications;
+        if (remindersCheckbox) remindersCheckbox.checked = assessmentReminders;
+        if (themeSelect) themeSelect.value = theme;
+        
+        settingsModal.classList.add('visible');
+    }
+}
+
+function hideSettingsModal() {
+    const settingsModal = document.getElementById('settings-modal');
+    if (settingsModal) {
+        settingsModal.classList.remove('visible');
+    }
+}
+
+function showRegisterPage() {
+    showPage('register');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchAccountTab(tab) {
+    // Keep for backwards compatibility but now we use separate pages
+    if (tab === 'login') {
+        showPage('account');
+    } else {
+        showPage('register');
+    }
+    clearAccountErrors();
+}
+
+function switchTab(tab) {
+    if (tab === 'login') {
+        if (elements.loginTab) elements.loginTab.classList.add('active');
+        if (elements.registerTab) elements.registerTab.classList.remove('active');
+        if (elements.loginSection) elements.loginSection.classList.add('active');
+        if (elements.registerSection) elements.registerSection.classList.remove('active');
+    } else {
+        if (elements.registerTab) elements.registerTab.classList.add('active');
+        if (elements.loginTab) elements.loginTab.classList.remove('active');
+        if (elements.registerSection) elements.registerSection.classList.add('active');
+        if (elements.loginSection) elements.loginSection.classList.remove('active');
+    }
+    clearAllErrors();
+}
+
+// Error handling
+function showLoginError(field, message) {
+    const formGroup = document.querySelector(`#${field}`)?.closest('.form-group');
+    if (!formGroup) return;
+    const errorMessage = formGroup.querySelector('.error-message');
+    formGroup.classList.add('error');
+    if (errorMessage) errorMessage.textContent = message;
+}
+
+function showRegisterError(field, message) {
+    const formGroup = document.querySelector(`#${field}`)?.closest('.form-group');
+    if (!formGroup) return;
+    const errorMessage = formGroup.querySelector('.error-message');
+    formGroup.classList.add('error');
+    if (errorMessage) errorMessage.textContent = message;
+}
+
+function clearLoginErrors() {
+    if (!elements.loginForm) return;
+    const formGroups = elements.loginForm.querySelectorAll('.form-group');
+    formGroups.forEach(group => group.classList.remove('error'));
+}
+
+function clearRegisterErrors() {
+    if (!elements.registerForm) return;
+    const formGroups = elements.registerForm.querySelectorAll('.form-group');
+    formGroups.forEach(group => group.classList.remove('error'));
+}
+
+function clearAllErrors() {
+    clearLoginErrors();
+    clearRegisterErrors();
+    clearAccountErrors();
+}
+
+// Account page error handling
+function showAccountError(errorId, message) {
+    const errorElement = document.getElementById(errorId);
+    if (errorElement) {
+        errorElement.textContent = message;
+        errorElement.classList.add('show');
+    }
+}
+
+function clearAccountErrors() {
+    const errorMessages = document.querySelectorAll('#page-account .error-message');
+    errorMessages.forEach(msg => {
+        msg.classList.remove('show');
+        msg.textContent = '';
+    });
+}
+
+function showLoginSuccess() {
+    if (!elements.loginForm) return;
+    const successDiv = document.createElement('div');
+    successDiv.className = 'login-success-message';
+    successDiv.textContent = '✅ Login successful! Redirecting...';
+    elements.loginForm.parentNode.insertBefore(successDiv, elements.loginForm);
+    setTimeout(() => {
+        if (successDiv.parentNode) successDiv.parentNode.removeChild(successDiv);
+    }, 2000);
+}
+
+function showRegisterSuccess() {
+    if (!elements.registerForm) return;
+    const successDiv = document.createElement('div');
+    successDiv.className = 'login-success-message';
+    successDiv.textContent = '✅ Account created successfully!';
+    elements.registerForm.parentNode.insertBefore(successDiv, elements.registerForm);
+    setTimeout(() => {
+        if (successDiv.parentNode) successDiv.parentNode.removeChild(successDiv);
+    }, 2000);
+}
+
+// Chat functions
+function sendChatMessage() {
+    if (!elements.chatInput) return;
+    const message = elements.chatInput.value.trim();
+    if (!message) return;
+    
+    addChatMessage(message, 'user');
+    elements.chatInput.value = '';
+    
+    setTimeout(() => {
+        const responses = [
+            "That's an interesting perspective. Can you elaborate?",
+            "Thank you for sharing. What challenges might you face?",
+            "Excellent point. How do you stay updated?",
+            "I appreciate your honesty. What steps would you take?",
+            "Great example. Can you tell me about working under pressure?"
+        ];
+        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        addChatMessage(randomResponse, 'bot');
+    }, 1000);
+}
+
+function addChatMessage(message, sender) {
+    if (!elements.chatWindow) return;
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `chat-bubble ${sender}`;
+    messageDiv.innerHTML = `
+        <div class="chat-avatar">${sender === 'user' ? '👤' : '🤖'}</div>
+        <div class="chat-content">
+            <div class="chat-name">${sender === 'user' ? 'You' : 'AI Interviewer'}</div>
+            <div class="chat-message">${message}</div>
+        </div>
+    `;
+    elements.chatWindow.appendChild(messageDiv);
+    elements.chatWindow.scrollTop = elements.chatWindow.scrollHeight;
+}
+
+// Enhanced chat functionality - moved to init to avoid duplicate registration
+
+// Setup event listeners
+function setupEventListeners() {
+    if (elements.beginChallenge) elements.beginChallenge.addEventListener('click', startChallenge);
+    if (elements.beginChallengeBottom) elements.beginChallengeBottom.addEventListener('click', startChallenge);
+    
+    // Learn More button - scroll to features
+    const btnLearnMore = document.getElementById('btn-learn-more');
+    if (btnLearnMore) {
+        btnLearnMore.addEventListener('click', () => {
+            const featuresSection = document.querySelector('.features-section');
+            if (featuresSection) {
+                featuresSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    }
+    if (elements.loginBtn) {
+        elements.loginBtn.addEventListener('click', showAccountPage);
+    }
+    if (elements.logoutBtn) elements.logoutBtn.addEventListener('click', logout);
+    
+    // User menu events
+    if (elements.userAvatarBtn) {
+        elements.userAvatarBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleUserDropdown();
+        });
+    }
+    
+    if (elements.menuLogout) {
+        elements.menuLogout.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeUserDropdown();
+            logout();
+        });
+    }
+    
+    if (elements.menuProfile) {
+        elements.menuProfile.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeUserDropdown();
+            window.open('/profile', '_blank');
+        });
+    }
+    
+    if (elements.menuSettings) {
+        elements.menuSettings.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeUserDropdown();
+            alert('Settings page - Coming soon!');
+        });
+    }
+    
+    if (elements.menuDashboard) {
+        elements.menuDashboard.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeUserDropdown();
+            showPage('home');
+            currentStage = 1;
+            goToStage(1);
+        });
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (elements.userMenu && !elements.userMenu.contains(e.target)) {
+            closeUserDropdown();
+        }
+    });
+    
+    // Navigation menu handlers
+    const navAbout = document.getElementById('nav-about');
+    const navContact = document.getElementById('nav-contact');
+    
+    if (navAbout) {
+        navAbout.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+            setTimeout(() => {
+                const aboutSection = document.getElementById('about');
+                if (aboutSection) {
+                    aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+        });
+    }
+    
+    if (navContact) {
+        navContact.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+            setTimeout(() => {
+                const contactSection = document.getElementById('contact');
+                if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+        });
+    }
+    
+    // Logo click handler
+    if (elements.logo) {
+        elements.logo.addEventListener('click', () => {
+            showPage('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+    
+    if (elements.resumePass) elements.resumePass.addEventListener('click', () => handleStageResult(true, 'resume'));
+    if (elements.resumeFail) elements.resumeFail.addEventListener('click', () => handleStageResult(false, 'resume'));
+    
+    if (elements.quizForm) elements.quizForm.addEventListener('submit', handleQuizSubmit);
+    if (elements.quizPrev) elements.quizPrev.addEventListener('click', () => goToStage(1));
+    
+    if (elements.nextEssay) elements.nextEssay.addEventListener('click', () => goToStage(3));
+    if (elements.redoQuiz) elements.redoQuiz.addEventListener('click', () => goToStage(2));
+    
+    if (elements.essayPass) elements.essayPass.addEventListener('click', () => handleStageResult(true, 'essay'));
+    if (elements.essayFail) elements.essayFail.addEventListener('click', () => handleStageResult(false, 'essay'));
+    if (elements.essayPrev) elements.essayPrev.addEventListener('click', () => goToStage(2));
+    
+    if (elements.psychologyPass) {
+        elements.psychologyPass.addEventListener('click', () => {
+            // Check if all questions are answered
+            const allAnswered = document.querySelectorAll('.psychology-question input[type="radio"]:checked').length === 3;
+            if (!allAnswered) {
+                alert('Please answer all psychology questions before submitting.');
+                return;
+            }
+            handleStageResult(true, 'psychology');
+        });
+    }
+    if (elements.psychologyFail) elements.psychologyFail.addEventListener('click', () => handleStageResult(false, 'psychology'));
+    if (elements.psychologyPrev) elements.psychologyPrev.addEventListener('click', () => goToStage(3));
+    
+    if (elements.sendMessage) elements.sendMessage.addEventListener('click', sendChatMessage);
+    if (elements.chatPass) {
+        elements.chatPass.addEventListener('click', () => {
+            // Check if user has sent at least one message
+            const chatMessages = document.querySelectorAll('.chat-bubble.user');
+            if (chatMessages.length === 0) {
+                alert('Please interact with the AI interviewer before completing the interview.');
+                return;
+            }
+            handleStageResult(true, 'chat');
+        });
+    }
+    if (elements.chatFail) elements.chatFail.addEventListener('click', () => handleStageResult(false, 'chat'));
+    if (elements.chatPrev) elements.chatPrev.addEventListener('click', () => goToStage(4));
+    
+    if (elements.restart) elements.restart.addEventListener('click', () => { currentStage = 1; showPage('home'); });
+    if (elements.home) elements.home.addEventListener('click', () => showPage('home'));
+    if (elements.retry) elements.retry.addEventListener('click', () => goToStage(currentStage));
+    if (elements.homeFail) elements.homeFail.addEventListener('click', () => showPage('home'));
+    if (elements.viewDashboard) elements.viewDashboard.addEventListener('click', () => showPage('home'));
+    
+    // Simple form handlers - no complex logic
+    if (elements.loginForm) {
+        elements.loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await handleLogin(e);
+        });
+    }
+    
+    if (elements.registerForm) {
+        elements.registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await handleRegister(e);
+        });
+    }
+    
+    // Account page handlers
+    const accountLoginForm = document.getElementById('account-login-form');
+    const accountRegisterForm = document.getElementById('account-register-form');
+    const loginSignupLink = document.getElementById('login-signup-link');
+    const registerSigninLink = document.getElementById('register-signin-link');
+    const loginForgotLink = document.getElementById('login-forgot-link');
+    
+    if (accountLoginForm) {
+        accountLoginForm.addEventListener('submit', handleAccountLogin);
+    }
+    
+    if (accountRegisterForm) {
+        accountRegisterForm.addEventListener('submit', handleAccountRegister);
+    }
+    
+    if (loginSignupLink) {
+        loginSignupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegisterPage();
+        });
+    }
+    
+    if (registerSigninLink) {
+        registerSigninLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('account');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+    
+    if (loginForgotLink) {
+        loginForgotLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Password reset feature coming soon!');
+        });
+    }
+    
+    // Social login buttons (placeholder)
+    document.querySelectorAll('.btn-social').forEach(btn => {
+        btn.addEventListener('click', () => {
+            alert('Social login coming soon!');
+        });
+    });
+    // Simple modal close handlers
+    if (elements.modalCloseBtn) {
+        elements.modalCloseBtn.addEventListener('click', hideLoginModal);
+    }
+    if (elements.cancelLoginBtn) {
+        elements.cancelLoginBtn.addEventListener('click', hideLoginModal);
+    }
+    if (elements.cancelRegisterBtn) {
+        elements.cancelRegisterBtn.addEventListener('click', hideLoginModal);
+    }
+    
+    // Close modal when clicking outside
+    if (elements.loginModal) {
+        elements.loginModal.addEventListener('click', (e) => {
+            if (e.target === elements.loginModal) {
+                hideLoginModal();
+            }
+        });
+    }
+    
+    // Profile modal handlers
+    const profileModalClose = document.getElementById('profile-modal-close');
+    if (profileModalClose) {
+        profileModalClose.addEventListener('click', hideProfileModal);
+    }
+    if (elements.profileModal) {
+        elements.profileModal.addEventListener('click', (e) => {
+            if (e.target === elements.profileModal) hideProfileModal();
+        });
+    }
+    
+    // Settings modal handlers
+    const settingsModalClose = document.getElementById('settings-modal-close');
+    if (settingsModalClose) {
+        settingsModalClose.addEventListener('click', hideSettingsModal);
+    }
+    if (elements.settingsModal) {
+        elements.settingsModal.addEventListener('click', (e) => {
+            if (e.target === elements.settingsModal) hideSettingsModal();
+        });
+    }
+    
+    // Settings functionality
+    const saveSettingsBtn = document.getElementById('btn-save-settings');
+    if (saveSettingsBtn) {
+        saveSettingsBtn.addEventListener('click', () => {
+            // Save settings to localStorage
+            const emailNotifications = document.getElementById('setting-email-notifications')?.checked;
+            const assessmentReminders = document.getElementById('setting-assessment-reminders')?.checked;
+            const theme = document.getElementById('setting-theme')?.value;
+            
+            if (emailNotifications !== null) {
+                localStorage.setItem('setting-email-notifications', emailNotifications);
+            }
+            if (assessmentReminders !== null) {
+                localStorage.setItem('setting-assessment-reminders', assessmentReminders);
+            }
+            if (theme) {
+                localStorage.setItem('setting-theme', theme);
+                // Apply theme
+                document.body.classList.remove('theme-light', 'theme-dark');
+                if (theme === 'dark') {
+                    document.body.classList.add('theme-dark');
+                } else if (theme === 'light') {
+                    document.body.classList.add('theme-light');
+                }
+            }
+            
+            alert('✅ Settings saved successfully!');
+            hideSettingsModal();
+        });
+    }
+    
+    // Change password
+    const changePasswordBtn = document.getElementById('btn-change-password');
+    if (changePasswordBtn) {
+        changePasswordBtn.addEventListener('click', () => {
+            const newPassword = prompt('Enter new password (6-16 characters):');
+            if (newPassword && newPassword.length >= 6 && newPassword.length <= 16) {
+                alert('✅ Password changed successfully!');
+            } else if (newPassword) {
+                alert('❌ Password must be between 6-16 characters.');
+            }
+        });
+    }
+    
+    // Delete account
+    const deleteAccountBtn = document.getElementById('btn-delete-account');
+    if (deleteAccountBtn) {
+        deleteAccountBtn.addEventListener('click', () => {
+            if (confirm('⚠️ Are you sure you want to delete your account? This action cannot be undone.')) {
+                if (confirm('This will permanently delete all your data. Type DELETE to confirm:')) {
+                    alert('Account deletion is a destructive action. Please contact support for assistance.');
+                }
+            }
+        });
+    }
+    
+    // Edit profile
+    const editProfileBtn = document.getElementById('btn-edit-profile');
+    if (editProfileBtn) {
+        editProfileBtn.addEventListener('click', () => {
+            alert('✏️ Profile editing feature coming soon!');
+        });
+    }
+    
+    // Modal tabs - simple
+    if (elements.loginTab) {
+        elements.loginTab.addEventListener('click', () => switchTab('login'));
+    }
+    
+    if (elements.registerTab) {
+        elements.registerTab.addEventListener('click', () => switchTab('register'));
+    }
+    
+    if (elements.loginModal) {
+        elements.loginModal.addEventListener('click', (e) => {
+            if (e.target === elements.loginModal) hideLoginModal();
+        });
+    }
+    
+    // Load saved theme on page load
+    const savedTheme = localStorage.getItem('setting-theme') || 'light';
+    if (savedTheme === 'dark') {
+        document.body.classList.add('theme-dark');
+    } else if (savedTheme === 'light') {
+        document.body.classList.add('theme-light');
+    } else {
+        // Auto theme - follow system preference
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.body.classList.add('theme-dark');
+        } else {
+            document.body.classList.add('theme-light');
+        }
+    }
+    
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const success = document.getElementById('contact-success');
+            if (success) {
+                success.classList.remove('hidden');
+                setTimeout(() => success.classList.add('hidden'), 2500);
+            }
+            contactForm.reset();
+        });
+    }
+    
+    // Stage navigation clicks
+    if (elements.stageSteps) {
+        elements.stageSteps.forEach((step, index) => {
+            step.addEventListener('click', () => {
+                if (index + 1 <= currentStage) {
+                    goToStage(index + 1);
+                }
+            });
+        });
+    }
+}
+
+// Initialize
+function init() {
+    initializeElements();
+    setupEventListeners();
+    showPage('home');
+    updateStageNavigator();
+    
+    // Check if user is logged in
+    const currentUser = localStorage.getItem('currentUserEmail');
+    if (currentUser) {
+        isLoggedIn = true;
+        if (elements.loginBtn) elements.loginBtn.classList.add('hidden');
+        if (elements.userMenu) elements.userMenu.classList.remove('hidden');
+        if (elements.logoutBtn) elements.logoutBtn.classList.add('hidden');
+        
+        // Load user info from localStorage
+        const storedEmail = localStorage.getItem('currentUserEmail');
+        const storedName = localStorage.getItem('currentUserName');
+        if (elements.dropdownUseremail && storedEmail) {
+            elements.dropdownUseremail.textContent = storedEmail;
+        }
+        if (elements.dropdownUsername && storedName) {
+            elements.dropdownUsername.textContent = storedName;
+        } else if (elements.dropdownUsername) {
+            elements.dropdownUsername.textContent = 'User';
+        }
+    }
+    
+    // init language
+    const savedLang = localStorage.getItem('lang') || 'en';
+    setLanguage(savedLang);
+    
+    // Essay character counter
+    const essayTextarea = document.getElementById('essay-q1');
+    const essayCharCount = document.getElementById('essay-char-count');
+    if (essayTextarea && essayCharCount) {
+        essayTextarea.addEventListener('input', () => {
+            essayCharCount.textContent = essayTextarea.value.length;
+        });
+    }
+    
+    // Update results display format
+    const updateResultsDisplay = () => {
+        // This will be called after quiz submission
+    };
+
+    // Load questions
+    loadQuestions();
+    
+    // File upload handler for resume
+    const resumeUpload = document.getElementById('resume-upload');
+    const fileUploadArea = document.getElementById('file-upload-area');
+    if (resumeUpload && fileUploadArea) {
+        resumeUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                // Validate file type
+                if (file.type !== 'application/pdf') {
+                    alert('Please upload a PDF file only.');
+                    e.target.value = '';
+                    return;
+                }
+                // Validate file size (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB.');
+                    e.target.value = '';
+                    return;
+                }
+                // Update UI
+                const uploadText = fileUploadArea.querySelector('.upload-text');
+                const uploadHint = fileUploadArea.querySelector('.upload-hint');
+                if (uploadText) {
+                    uploadText.textContent = `✓ ${file.name}`;
+                    uploadText.style.color = 'var(--success)';
+                }
+                if (uploadHint) {
+                    uploadHint.textContent = `File size: ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+                }
+                fileUploadArea.classList.add('has-file');
+                fileUploadArea.style.borderColor = 'var(--success)';
+                fileUploadArea.style.background = 'rgba(16, 185, 129, 0.05)';
+            }
+        });
+        
+        // Drag and drop
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = 'var(--primary)';
+            fileUploadArea.style.background = 'rgba(99, 102, 241, 0.1)';
+        });
+        
+        fileUploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = 'var(--border)';
+            fileUploadArea.style.background = 'var(--bg-secondary)';
+        });
+        
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const file = e.dataTransfer.files[0];
+            if (file && file.type === 'application/pdf') {
+                if (file.size <= 5 * 1024 * 1024) {
+                    resumeUpload.files = e.dataTransfer.files;
+                    const event = new Event('change', { bubbles: true });
+                    resumeUpload.dispatchEvent(event);
+                } else {
+                    alert('File size must be less than 5MB.');
+                }
+            } else {
+                alert('Please upload a PDF file only.');
+            }
+            fileUploadArea.style.borderColor = 'var(--border)';
+            fileUploadArea.style.background = 'var(--bg-secondary)';
+        });
+    }
+    
+    // Resume submission validation
+    const btnResumePass = document.getElementById('btn-resume-pass');
+    if (btnResumePass) {
+        btnResumePass.addEventListener('click', () => {
+            const professionSelect = document.getElementById('profession-select');
+            const resumeUpload = document.getElementById('resume-upload');
+            
+            if (!professionSelect || !professionSelect.value) {
+                alert('Please select a target profession.');
+                return;
+            }
+            
+            if (!resumeUpload || !resumeUpload.files || !resumeUpload.files[0]) {
+                alert('Please upload your resume file.');
+                return;
+            }
+            
+            // Show loading state
+            btnResumePass.disabled = true;
+            btnResumePass.textContent = '⏳ Processing...';
+            
+            // Simulate processing
+            setTimeout(() => {
+                const score = Math.floor(Math.random() * 21) + 80; // 80-100
+                const passed = score >= 80;
+                handleStageResult(passed, 'resume');
+                btnResumePass.disabled = false;
+                btnResumePass.textContent = '✅ Submit for Review';
+            }, 2000);
+        });
+    }
+    
+    // Essay character counter enhancement
+    const essayTextareaElement = document.getElementById('essay-q1');
+    if (essayTextareaElement) {
+        const charCounter = document.getElementById('essay-char-count') || document.createElement('div');
+        if (!document.getElementById('essay-char-count')) {
+            charCounter.id = 'essay-char-count';
+            charCounter.className = 'char-counter';
+            essayTextareaElement.parentElement.appendChild(charCounter);
+        }
+        essayTextareaElement.addEventListener('input', () => {
+            const count = essayTextareaElement.value.length;
+            const charCountSpan = document.querySelector('#essay-char-count span') || charCounter;
+            if (charCountSpan) {
+                charCountSpan.textContent = count;
+            }
+            charCounter.textContent = `${count} / 500 characters (minimum)`;
+            
+            // Remove previous classes
+            charCounter.classList.remove('warning', 'error');
+            
+            if (count < 500) {
+                charCounter.classList.add('error');
+                charCounter.style.color = 'var(--danger)';
+            } else if (count < 600) {
+                charCounter.classList.add('warning');
+                charCounter.style.color = 'var(--warning)';
+            } else {
+                charCounter.style.color = 'var(--success)';
+            }
+            
+            // Enable/disable submit button
+            const essaySubmit = document.getElementById('btn-essay-pass');
+            if (essaySubmit) {
+                essaySubmit.disabled = count < 500;
+                if (count < 500) {
+                    essaySubmit.style.opacity = '0.5';
+                    essaySubmit.style.cursor = 'not-allowed';
+                } else {
+                    essaySubmit.style.opacity = '1';
+                    essaySubmit.style.cursor = 'pointer';
+                }
+            }
+        });
+    }
+    
+    // Psychology assessment - better UX
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'INPUT') {
+                const radio = item.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    // Visual feedback
+                    document.querySelectorAll('.option-item').forEach(opt => {
+                        opt.style.background = 'white';
+                        opt.style.borderColor = 'var(--border)';
+                    });
+                    item.style.background = 'rgba(99, 102, 241, 0.05)';
+                    item.style.borderColor = 'var(--primary)';
+                }
+            }
+        });
+    });
+    
+    // Chat input enhancement
+    const chatInput = document.getElementById('chat-input');
+    const btnSendMessage = document.getElementById('btn-send-message');
+    if (chatInput && btnSendMessage) {
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                btnSendMessage.click();
+            }
+        });
+        
+        chatInput.addEventListener('input', () => {
+            btnSendMessage.disabled = chatInput.value.trim().length === 0;
+        });
+    }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', init);

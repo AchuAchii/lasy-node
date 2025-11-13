@@ -1,0 +1,319 @@
+    <!-- LOGIN MODAL -->
+    <div id="login-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn">×</button>
+            <h2 data-i18n="login_title">Welcome to TryHire.AI</h2>
+            <p class="subtitle" data-i18n="login_subtitle">Sign in to start your professional assessment journey</p>
+            
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="login-tab" data-i18n="tab_sign_in">Sign In</button>
+                <button class="modal-tab" id="register-tab" data-i18n="tab_sign_up">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form-section active" id="login-section">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email" data-i18n="label_email">Email Address:</label>
+                        <input type="email" id="login-email" placeholder="Enter your email address" required data-i18n-placeholder="ph_email">
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password" data-i18n="label_password">Password:</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required data-i18n-placeholder="ph_password">
+                        <div class="error-message">Please enter your password</div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" id="cancel-login" data-i18n="btn_cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btn-sign-in-submit" data-i18n="btn_sign_in">Sign In</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div class="form-section" id="register-section">
+                <form id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name" data-i18n="label_first_name">First Name:</label>
+                            <input type="text" id="first-name" placeholder="Enter your first name" required data-i18n-placeholder="ph_first_name">
+                            <div class="error-message">Please enter your first name</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name" data-i18n="label_last_name">Last Name:</label>
+                            <input type="text" id="last-name" placeholder="Enter your last name" required data-i18n-placeholder="ph_last_name">
+                            <div class="error-message">Please enter your last name</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email" data-i18n="label_email">Email Address:</label>
+                        <input type="email" id="register-email" placeholder="Enter your email address" required data-i18n-placeholder="ph_email">
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password" data-i18n="label_password">Password:</label>
+                        <input type="password" id="register-password" placeholder="Create a strong password" required data-i18n-placeholder="ph_password_create">
+                        <div class="error-message">Password must be at least 6 characters</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password" data-i18n="label_confirm_password">Confirm Password:</label>
+                        <input type="password" id="confirm-password" placeholder="Confirm your password" required data-i18n-placeholder="ph_password_confirm">
+                        <div class="error-message">Passwords do not match</div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" id="cancel-register" data-i18n="btn_cancel">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="btn-register-submit" data-i18n="btn_create_account">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="profile-modal-close">×</button>
+            <h2>Profile</h2>
+            <p class="subtitle">View and manage your account information</p>
+            
+            <div class="profile-view" id="profile-view">
+                <div class="profile-info-group">
+                    <label class="profile-label">First Name</label>
+                    <div class="profile-value" id="profile-display-firstname">John</div>
+                </div>
+                
+                <div class="profile-info-group">
+                    <label class="profile-label">Last Name</label>
+                    <div class="profile-value" id="profile-display-lastname">Doe</div>
+                </div>
+                
+                <div class="profile-info-group">
+                    <label class="profile-label">Email Address</label>
+                    <div class="profile-value" id="profile-display-email">user@example.com</div>
+                </div>
+                
+                <div class="profile-info-group">
+                    <label class="profile-label">Password</label>
+                    <div class="profile-value">••••••••</div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button type="button" class="btn btn-primary" id="btn-edit-profile">Edit Profile</button>
+                    <button type="button" class="btn btn-secondary" id="btn-change-password">Change Password</button>
+                </div>
+            </div>
+            
+            <div class="profile-edit hidden" id="profile-edit">
+                <form id="profile-edit-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-firstname">First Name</label>
+                            <input type="text" id="edit-firstname" placeholder="Enter first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-lastname">Last Name</label>
+                            <input type="text" id="edit-lastname" placeholder="Enter last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-email">Email Address</label>
+                        <input type="email" id="edit-email" placeholder="Enter email" required>
+                    </div>
+                    
+                    <div id="profile-edit-success" class="login-success-message hidden">Profile updated successfully!</div>
+                    
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-edit">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD MODAL -->
+    <div id="dashboard-modal">
+        <div class="modal-content modal-large dashboard-modal-content">
+            <button class="modal-close" id="dashboard-modal-close">×</button>
+            <h2>Assessment Dashboard</h2>
+            <p class="subtitle">Track your progress across all stages</p>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-heading">Overall Progress</div>
+                    <div class="dashboard-progress-percent">
+                        <span id="dashboard-progress-percent">0%</span>
+                        <span class="dashboard-progress-label">Complete</span>
+                    </div>
+                    <div class="dashboard-progress-bar">
+                        <div class="dashboard-progress-fill" id="dashboard-progress-bar"></div>
+                    </div>
+                    <div class="dashboard-progress-meta" id="dashboard-progress-text">0/5 Stages</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="dashboard-card-heading">Latest Score</div>
+                    <div class="dashboard-score-value" id="dashboard-score-value">--/100</div>
+                    <div class="dashboard-score-label" id="dashboard-score-label">No assessments yet</div>
+                    <div class="status-badge neutral" id="dashboard-score-status">Not available</div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="dashboard-card-heading">Next Stage</div>
+                    <div class="dashboard-next-title" id="dashboard-next-stage">Resume Review</div>
+                    <div class="dashboard-next-status" id="dashboard-next-status">Ready to start</div>
+                    <div class="dashboard-next-meta" id="dashboard-next-meta">Begin or resume your assessment journey.</div>
+                </div>
+            </div>
+
+            <div class="dashboard-stage-list">
+                <div class="stage-row stage-row-header">
+                    <div>Stage</div>
+                    <div>Status</div>
+                    <div>Score</div>
+                </div>
+                <div id="dashboard-stage-rows"></div>
+            </div>
+
+            <div class="dashboard-actions">
+                <button type="button" class="btn btn-primary" id="dashboard-action-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+<!-- CONTACT MODAL -->
+<div id="contact-modal">
+    <div class="modal-content modal-large contact-modal-content">
+        <button class="modal-close" id="contact-modal-close">×</button>
+        <div class="contact-modal-header">
+            <h2 data-i18n="contact_title">Contact Us</h2>
+            <p class="subtitle" data-i18n="contact_subtitle">Have a question? Want to talk to someone on our team? We'd love to hear from you.</p>
+        </div>
+        <div class="contact-modal-body">
+            <div class="contact-modal-card">
+                <div class="contact-card-info">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="14" cy="14" r="14" fill="#0065FF"/>
+                                <path d="M7.75 9.5L14 14.25L20.25 9.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.75 18.5H20.25" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info-text">
+                            <div class="contact-info-label" data-i18n="contact_email_label">Email</div>
+                            <div class="contact-info-value">support@tryhire.ai</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="14" cy="14" r="14" fill="#0065FF"/>
+                                <path d="M14 6.5C10.9624 6.5 8.5 8.96243 8.5 12C8.5 16.375 14 22.25 14 22.25C14 22.25 19.5 16.375 19.5 12C19.5 8.96243 17.0376 6.5 14 6.5Z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14 14.25C12.9645 14.25 12.125 13.4105 12.125 12.375C12.125 11.3395 12.9645 10.5 14 10.5C15.0355 10.5 15.875 11.3395 15.875 12.375C15.875 13.4105 15.0355 14.25 14 14.25Z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info-text">
+                            <div class="contact-info-label" data-i18n="contact_address_label">Address</div>
+                            <div class="contact-info-value" data-i18n="contact_address_value">Ezekia Papaioannou, 14<br>Flat/Office 101, 1075, Nicosia, Cyprus</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="14" cy="14" r="14" fill="#0065FF"/>
+                                <path d="M16.625 12.6875C16.625 11.8804 15.9969 11.2523 15.1898 11.2523C14.3827 11.2523 13.7546 11.8804 13.7546 12.6875C13.7546 13.4946 14.3827 14.1227 15.1898 14.1227C15.9969 14.1227 16.625 13.4946 16.625 12.6875Z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9.625 9.625C9.625 12.9883 12.3617 15.725 15.725 15.725" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.8125 9.625C11.8125 11.7859 13.5391 13.5125 15.7 13.5125" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info-text">
+                            <div class="contact-info-label" data-i18n="contact_phone_label">Phone</div>
+                            <div class="contact-info-value">+1 (855) 233-3368</div>
+                        </div>
+                    </div>
+                </div>
+                <form id="contact-modal-form" class="contact-card-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-modal-name" data-i18n="contact_name_label">Your name</label>
+                            <input id="contact-modal-name" type="text" placeholder="Your name" data-i18n-placeholder="contact_name_ph" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-modal-email" data-i18n="contact_email_label">Your email</label>
+                            <input id="contact-modal-email" type="email" placeholder="you@example.com" data-i18n-placeholder="contact_email_ph" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-modal-message" data-i18n="contact_message_label">Your message</label>
+                        <textarea id="contact-modal-message" placeholder="How can we help?" data-i18n-placeholder="contact_message_ph" required></textarea>
+                    </div>
+                    <div id="contact-modal-success" class="login-success-message hidden" data-i18n="contact_success">Message sent! We'll reply soon.</div>
+                    <div class="contact-modal-actions">
+                        <button type="submit" class="btn btn-primary" data-i18n="contact_send">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TUTORIAL PROMPT MODAL -->
+    <div id="tutorial-modal">
+        <div class="modal-content">
+            <h2 data-i18n="tutorial_title">Need a quick tutorial?</h2>
+            <p class="subtitle" data-i18n="tutorial_subtitle">You can view a short guide or skip.</p>
+            <div class="t-progress" id="tutorial-progress"></div>
+            <div id="tutorial-steps">
+                <div class="t-step active" data-step="0">
+                    <h3 data-i18n="t0_title">Welcome to TryHire.AI</h3>
+                    <p data-i18n="t0_body">This brief guide shows you how to navigate the platform and complete the 5 assessment stages.</p>
+                </div>
+                <div class="t-step" data-step="1">
+                    <h3 data-i18n="t1_title">Language & Navigation</h3>
+                    <ul>
+                        <li data-i18n="t1_li1">Use the TH/EN toggle on the top-left to switch languages.</li>
+                        <li data-i18n="t1_li2">The stage navigator appears after leaving the home page and highlights your current stage.</li>
+                    </ul>
+                </div>
+                <div class="t-step" data-step="2">
+                    <h3 data-i18n="t2_title">Start the Assessment</h3>
+                    <ul>
+                        <li data-i18n="t2_li1">Click "Begin Assessment" on the home page.</li>
+                        <li data-i18n="t2_li2">You must be logged in to continue. If you haven’t signed up, register first.</li>
+                    </ul>
+                </div>
+                <div class="t-step" data-step="3">
+                    <h3 data-i18n="t3_title">Stage Overview</h3>
+                    <ul>
+                        <li data-i18n="t3_li1">Stage 1: Resume — upload PDF and aim for ≥80%.</li>
+                        <li data-i18n="t3_li2">Stage 2: MCQ — 10 questions in 10 minutes, need ≥70%.</li>
+                        <li data-i18n="t3_li3">Stage 3: Essay — write a structured response to a prompt.</li>
+                        <li data-i18n="t3_li4">Stage 4: Psychology — answer work-style questions.</li>
+                        <li data-i18n="t3_li5">Stage 5: AI Interview — chat with our AI interviewer.</li>
+                    </ul>
+                </div>
+                <div class="t-step" data-step="4">
+                    <h3 data-i18n="t4_title">Tips for Success</h3>
+                    <ul>
+                        <li data-i18n="t4_li1">Prepare a clean, ATS-friendly resume (PDF, text-based).</li>
+                        <li data-i18n="t4_li2">Manage time in MCQ — skip and return if unsure.</li>
+                        <li data-i18n="t4_li3">Be concise and specific in the essay; structure your argument.</li>
+                        <li data-i18n="t4_li4">Answer psychology questions honestly — there are no trick answers.</li>
+                    </ul>
+                </div>
+                <div class="t-step" data-step="5">
+                    <h3 data-i18n="t5_title">You're Ready!</h3>
+                    <p data-i18n="t5_body">Start now and progress through each stage at your own pace. Good luck!</p>
+                </div>
+            </div>
+            <div class="btn-group" style="margin-top: 1rem; justify-content: space-between;">
+                <button id="btn-tutorial-back" class="btn btn-secondary" data-i18n="back">Back</button>
+                <div>
+                    <button id="btn-skip-tutorial" class="btn btn-secondary" data-i18n="skip">Skip</button>
+                    <button id="btn-tutorial-next" class="btn btn-primary" data-i18n="next">Next</button>
+                    <button id="btn-tutorial-start" class="btn btn-primary hidden" data-i18n="start_now">Start Now</button>
+                </div>
+            </div>
+        </div>
+    </div>

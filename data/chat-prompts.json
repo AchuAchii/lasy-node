@@ -1,0 +1,53 @@
+{
+  "Software & Applications Developer": {
+    "initialMessage": "Hello! I'm your AI interviewer. I'll ask you questions about your software development experience, technical skills, and approach to building applications. Let's get started!",
+    "questions": [
+      "Can you tell me about a challenging technical problem you've solved recently?",
+      "How do you stay updated with the latest technologies and best practices in software development?",
+      "Describe your experience with code reviews and collaboration in a development team.",
+      "What's your approach to testing and ensuring code quality?",
+      "How do you handle technical debt in a project?"
+    ]
+  },
+  "FinTech Engineer": {
+    "initialMessage": "Hello! I'm your AI interviewer. I'll ask you about your experience with financial technology, security practices, and how you approach building secure financial systems. Let's begin!",
+    "questions": [
+      "Can you describe your experience working with financial systems and compliance requirements?",
+      "How do you ensure security and accuracy when handling financial transactions?",
+      "What's your approach to balancing innovation with regulatory compliance in FinTech?",
+      "Describe a time when you had to implement security measures in a financial application.",
+      "How do you stay informed about financial regulations and security standards?"
+    ]
+  },
+  "DevOps Engineer": {
+    "initialMessage": "Hello! I'm your AI interviewer. I'll ask you about your DevOps experience, automation practices, and how you manage infrastructure and deployments. Let's start!",
+    "questions": [
+      "Can you describe your experience with CI/CD pipelines and automation?",
+      "How do you handle infrastructure scaling and monitoring in production?",
+      "What's your approach to incident response and system reliability?",
+      "Describe your experience with containerization and orchestration tools.",
+      "How do you balance deployment speed with system stability?"
+    ]
+  },
+  "Data Analyst": {
+    "initialMessage": "Hello! I'm your AI interviewer. I'll ask you about your data analysis experience, analytical skills, and how you derive insights from data. Let's get started!",
+    "questions": [
+      "Can you describe a data analysis project where you found meaningful insights?",
+      "How do you ensure data quality and accuracy in your analysis?",
+      "What's your approach to communicating data findings to non-technical stakeholders?",
+      "Describe your experience with data visualization and reporting tools.",
+      "How do you handle missing or incomplete data in your analysis?"
+    ]
+  },
+  "Information Security Analysts": {
+    "initialMessage": "Hello! I'm your AI interviewer. I'll ask you about your cybersecurity experience, threat analysis, and how you protect organizational assets. Let's begin!",
+    "questions": [
+      "Can you describe your experience with security incident response and threat detection?",
+      "How do you stay updated with the latest security threats and vulnerabilities?",
+      "What's your approach to implementing security controls without hindering business operations?",
+      "Describe a security assessment or penetration testing experience you've had.",
+      "How do you balance security requirements with user experience and business needs?"
+    ]
+  }
+}
+

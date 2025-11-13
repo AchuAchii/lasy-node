@@ -1,0 +1,23 @@
+{
+  "Software & Applications Developer": {
+    "prompt": "Discuss the importance of code quality and maintainability in software development. Explain how you approach writing clean, maintainable code and the impact it has on long-term project success. Consider factors such as code reviews, testing practices, and documentation.",
+    "minCharacters": 500
+  },
+  "FinTech Engineer": {
+    "prompt": "Explain the critical importance of security and compliance in financial technology applications. Discuss how you would balance innovation with regulatory requirements, and describe best practices for protecting sensitive financial data in modern FinTech systems.",
+    "minCharacters": 500
+  },
+  "DevOps Engineer": {
+    "prompt": "Describe the role of automation and Infrastructure as Code (IaC) in modern software delivery. Explain how CI/CD pipelines improve development workflows and discuss the challenges and benefits of implementing DevOps practices in an organization.",
+    "minCharacters": 500
+  },
+  "Data Analyst": {
+    "prompt": "Discuss the importance of data quality and accuracy in data analysis. Explain how you would ensure data integrity throughout the analysis process, from data collection to presenting insights. Consider the impact of poor data quality on business decisions.",
+    "minCharacters": 500
+  },
+  "Information Security Analysts": {
+    "prompt": "Explain the concept of defense in depth in cybersecurity. Discuss multiple layers of security controls and how they work together to protect organizational assets. Consider both technical and human factors in building a comprehensive security strategy.",
+    "minCharacters": 500
+  }
+}
+

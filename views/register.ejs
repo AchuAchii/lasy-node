@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - TryHire.AI</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+        .login-page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 1rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+        .login-logo .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .login-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .login-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .login-label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.875rem;
+        }
+        .login-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+        .login-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        .btn-login-submit {
+            width: 100%;
+            padding: 0.875rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 0.9375rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+        .btn-login-submit:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        .login-terms {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-top: 1rem;
+        }
+        .login-terms .link {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-terms .link:hover {
+            text-decoration: underline;
+        }
+        .login-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.25rem 0;
+            color: #9ca3af;
+            font-size: 0.8125rem;
+        }
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .login-divider span {
+            padding: 0 0.75rem;
+        }
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+        .btn-social {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+        }
+        .btn-social:hover {
+            border-color: #6366f1;
+            background: #f9fafb;
+        }
+        .btn-apple {
+            background: #000;
+            color: white;
+            border-color: #000;
+        }
+        .btn-apple:hover {
+            background: #1a1a1a;
+            border-color: #1a1a1a;
+        }
+        .btn-facebook {
+            background: #1877f2;
+            color: white;
+            border-color: #1877f2;
+        }
+        .btn-facebook:hover {
+            background: #166fe5;
+            border-color: #166fe5;
+        }
+        .btn-google {
+            background: white;
+            color: #374151;
+        }
+        .social-icon {
+            font-size: 1rem;
+            font-weight: 700;
+            width: 18px;
+            text-align: center;
+        }
+        .login-links {
+            text-align: center;
+            margin-top: 1.25rem;
+        }
+        .login-signup-link {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        .login-signup-link .link {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-signup-link .link:hover {
+            text-decoration: underline;
+        }
+        .login-success-message {
+            margin-top: 1rem;
+            padding: 0.875rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .error-message.show {
+            display: block;
+        }
+        @media (max-width: 480px) {
+            .login-page-wrapper {
+                padding: 1rem;
+            }
+            .login-card {
+                padding: 2rem 1.5rem;
+                max-height: 98vh;
+            }
+            .login-title {
+                font-size: 1.25rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page-wrapper">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="logo">TryHire.AI</div>
+            </div>
+            
+            <h1 class="login-title">Create Your Account</h1>
+            
+            <form id="register-form" class="login-form">
+                <div class="form-row">
+                    <div class="login-field">
+                        <label for="first-name" class="login-label">First Name</label>
+                        <input type="text" id="first-name" class="login-input" placeholder="Enter your first name" required>
+                        <div class="error-message" id="first-name-error"></div>
+                    </div>
+                    <div class="login-field">
+                        <label for="last-name" class="login-label">Last Name</label>
+                        <input type="text" id="last-name" class="login-input" placeholder="Enter your last name" required>
+                        <div class="error-message" id="last-name-error"></div>
+                    </div>
+                </div>
+                
+                <div class="login-field">
+                    <label for="register-email" class="login-label">Email Address</label>
+                    <input type="email" id="register-email" class="login-input" placeholder="Enter your email address" required>
+                    <div class="error-message" id="register-email-error"></div>
+                </div>
+                
+                <div class="login-field">
+                    <label for="register-password" class="login-label">Password</label>
+                    <input type="password" id="register-password" class="login-input" placeholder="Password (Must be between 6-16 characters)" required>
+                    <div class="error-message" id="register-password-error"></div>
+                </div>
+                
+                <div class="login-field">
+                    <label for="confirm-password" class="login-label">Confirm Password</label>
+                    <input type="password" id="confirm-password" class="login-input" placeholder="Confirm your password" required>
+                    <div class="error-message" id="confirm-password-error"></div>
+                </div>
+                
+                <button type="submit" class="btn-login-submit">CREATE ACCOUNT</button>
+                
+                <div class="login-terms">
+                    By creating an account you agree to our <a href="#" class="link">Terms of Use</a> and <a href="#" class="link">Privacy Policy</a>
+                </div>
+                
+                <div class="login-links">
+                    <div class="login-signup-link">
+                        Already have an account? <a href="#" id="signin-link" class="link">Sign In</a>
+                    </div>
+                </div>
+                
+                <div id="register-success" class="login-success-message hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Register functionality
+        const registerForm = document.getElementById('register-form');
+        
+        function showError(errorId, message) {
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            }
+        }
+        
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.textContent = '';
+                el.classList.remove('show');
+            });
+        }
+        
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearErrors();
+            
+            const firstName = document.getElementById('first-name').value.trim();
+            const lastName = document.getElementById('last-name').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value.trim();
+            const confirmPassword = document.getElementById('confirm-password').value.trim();
+            
+            if (!firstName || !lastName || !email || !password || !confirmPassword) {
+                showError('first-name-error', 'Please fill in all fields');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError('register-password-error', 'Password must be at least 6 characters');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('confirm-password-error', 'Passwords do not match');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ firstName, lastName, email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    const successMsg = document.getElementById('register-success');
+                    if (successMsg) {
+                        successMsg.textContent = 'Account created successfully! Redirecting to login...';
+                        successMsg.classList.remove('hidden');
+                    }
+                    
+                    setTimeout(() => {
+                        if (window.opener) {
+                            // If opened from another window, open login in parent and close this
+                            window.opener.open('/login', '_blank');
+                            window.close();
+                        } else {
+                            // If direct access, just redirect
+                            window.location.href = '/login';
+                        }
+                    }, 1500);
+                } else {
+                    showError('register-email-error', data.error || 'Registration failed');
+                }
+            } catch (error) {
+                showError('register-email-error', 'Registration failed. Please try again.');
+            }
+        });
+        
+        // Sign in link - open in new window
+        const signinLink = document.getElementById('signin-link');
+        if (signinLink) {
+            signinLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open('/login', '_blank');
+            });
+        }
+    </script>
+</body>
+</html>
+
