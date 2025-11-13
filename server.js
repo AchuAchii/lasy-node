@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 
 // Connect to MongoDB
 connectDB().catch(err => {
+  
   console.error('Failed to connect to MongoDB:', err);
   // ใน production อาจจะต้องการ exit
   // process.exit(1);
