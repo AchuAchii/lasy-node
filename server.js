@@ -34,6 +34,7 @@ app.use('/api/mcq', require('./routes/quiz'));
 app.use('/api/resume', require('./routes/resume'));
 app.use('/api/chat', require('./routes/chat'));
 
+
 // ATS profiles route
 app.get('/api/ats/profiles', async (req, res) => {
   try {
